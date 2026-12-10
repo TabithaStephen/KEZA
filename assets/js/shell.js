@@ -10,8 +10,12 @@
   const KEZA = (window.KEZA = window.KEZA || {});
   const FLASH_KEY = 'keza.flash';
 
-  /** The person this ledger belongs to (shown in the sidebar and greeting). */
-  const PROFILE = { name: 'Tabitha', initials: 'TS' };
+  /** The person this ledger belongs to (from the demo session, see auth.js). */
+  const session = KEZA.auth && KEZA.auth.getSession();
+  const PROFILE = {
+    name: (session && session.name) || 'Tabitha',
+    initials: (session && session.initials) || 'TS',
+  };
 
   const NAV = [
     { id: 'overview', label: 'Overview', icon: 'home', href: 'index.html' },
@@ -81,6 +85,10 @@
             '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">database</span>' +
             '<span id="sample-data-label"></span>' +
           '</button>' +
+          '<button id="logout-btn" type="button" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-full font-label text-[14px] whitespace-nowrap text-light-on-surface-variant hover:bg-white/[0.04] hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">' +
+            '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>' +
+            '<span>Log out</span>' +
+          '</button>' +
         '</div>' +
       '</aside>';
 
@@ -109,6 +117,11 @@
     backdrop.addEventListener('click', close);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) close();
+    });
+
+    // Log out: clears only the demo session (all financial data stays).
+    document.getElementById('logout-btn').addEventListener('click', function () {
+      if (KEZA.auth) KEZA.auth.logout();
     });
 
     // Sample data: clear (after confirmation, with Undo) or load it again.

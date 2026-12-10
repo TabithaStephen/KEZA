@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="public">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEZA — Sign in</title>
+  <!-- Demo authentication (credentials and session live only in auth.js) -->
+  <script src="assets/js/auth.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;1,400;1,500&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/css/keza.css">
+  <link rel="stylesheet" href="assets/css/login.css">
+</head>
+<body class="login-body antialiased">
+
+  <!-- Cinematic background: light pool, beam, horizon, vignette, grain -->
+  <div class="login-bg" aria-hidden="true">
+    <div class="glow"></div>
+    <div class="beam"></div>
+    <div class="horizon"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <main class="k-stage relative z-10 min-h-[100dvh] flex flex-col items-center justify-center px-5 py-8 sm:py-10">
+
+    <!-- Branding -->
+    <header class="k-enter-brand flex flex-col items-center text-center">
+      <p class="k-wordmark k-wordmark-size">KEZA</p>
+      <p class="k-tagline k-tagline-size">Wealth, with intention.</p>
+      <div class="k-ornament k-ornament-gap" aria-hidden="true"><span></span></div>
+    </header>
+
+    <!-- Login panel -->
+    <section class="k-enter-panel k-panel k-panel-space w-full max-w-[400px]" aria-labelledby="login-title">
+
+      <!-- View 1: sign in -->
+      <div id="view-signin" class="k-view">
+        <h1 id="login-title" class="k-display text-[30px] leading-[34px]">Welcome back.</h1>
+        <p class="text-[14px] text-[#A5A5A5] mt-1">Your financial clarity starts here.</p>
+
+        <div id="form-alert" class="k-alert hidden mt-4" role="alert" aria-live="assertive"></div>
+
+        <form id="login-form" class="k-form flex flex-col" novalidate>
+          <div class="flex flex-col gap-1.5">
+            <label for="login-id" class="k-label">Email or username</label>
+            <div class="k-field" data-field="identifier">
+              <span class="material-symbols-outlined icon" aria-hidden="true">mail</span>
+              <input id="login-id" name="identifier" type="text" inputmode="email" autocomplete="username" placeholder="you@example.com" aria-describedby="err-identifier" autocapitalize="none" spellcheck="false">
+            </div>
+            <p id="err-identifier" class="hidden text-[12.5px] text-[#F5B5AC]"></p>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="login-password" class="k-label">Password</label>
+            <div class="k-field" data-field="password">
+              <span class="material-symbols-outlined icon" aria-hidden="true">lock</span>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="err-password">
+              <button id="toggle-password" type="button" class="k-icon-btn" aria-label="Show password" aria-pressed="false" aria-controls="login-password">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <p id="err-password" class="hidden text-[12.5px] text-[#F5B5AC]"></p>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <label class="flex items-center gap-2.5 text-[13px] text-[#D9D4CA] cursor-pointer select-none">
+              <input id="remember" name="remember" type="checkbox" class="k-check">
+              <span>Remember me</span>
+            </label>
+            <button id="forgot-link" type="button" class="k-link text-[13px] font-medium rounded-sm">Forgot password?</button>
+          </div>
+
+          <button id="signin-btn" type="submit" class="k-btn-gold w-full h-[46px] rounded-full text-[15px] font-semibold inline-flex items-center justify-center gap-2">
+            <span id="signin-label">Sign in</span>
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <div class="k-or flex items-center gap-3 text-[12px] text-[#7C7A75]" aria-hidden="true">
+          <span class="flex-1 h-px bg-[#2D2D30]"></span>or<span class="flex-1 h-px bg-[#2D2D30]"></span>
+        </div>
+
+        <button id="demo-toggle" type="button" class="k-btn-ghost w-full h-[42px] rounded-full text-[14px] inline-flex items-center justify-center gap-2" aria-expanded="false" aria-controls="demo-panel">
+          <span class="material-symbols-outlined text-[18px] text-[#D8AE54]" aria-hidden="true">key</span>
+          <span>Use demo account</span>
+        </button>
+
+        <div id="demo-panel" class="hidden mt-3 flex-col gap-2.5">
+          <dl class="k-cred">
+            <dt>Email</dt><dd data-demo="email"></dd>
+            <dt>Password</dt><dd data-demo="password"></dd>
+          </dl>
+          <button id="demo-fill" type="button" class="k-link self-start text-[13px] font-medium rounded-sm inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit_note</span>Fill in for me
+          </button>
+        </div>
+      </div>
+
+      <!-- View 2: forgot password (demo-safe: no emails are sent) -->
+      <div id="view-forgot" class="k-view" hidden>
+        <button id="forgot-back-top" type="button" class="k-link text-[13px] font-medium rounded-sm inline-flex items-center gap-1 -ml-0.5">
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_back</span>Back to sign in
+        </button>
+        <h2 id="forgot-title" class="k-display text-[28px] leading-[32px] mt-3" tabindex="-1">Forgot your password?</h2>
+        <p class="text-[14px] text-[#A5A5A5] mt-1.5">KEZA is running with a demo account, so there’s no email to send. Use the demo credentials below to get back in.</p>
+        <dl class="k-cred mt-5">
+          <dt>Email</dt><dd data-demo="email"></dd>
+          <dt>Username</dt><dd data-demo="username"></dd>
+          <dt>Password</dt><dd data-demo="password"></dd>
+        </dl>
+        <button id="forgot-use" type="button" class="k-btn-gold w-full h-[46px] rounded-full text-[15px] font-semibold mt-5 inline-flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">login</span>Use these details
+        </button>
+        <p class="text-[12px] text-[#7C7A75] mt-3">The demo account is set in one place: <span class="font-mono text-[#A5A5A5]">assets/js/auth.js</span>.</p>
+      </div>
+    </section>
+
+    <!-- Supporting text -->
+    <footer class="k-enter-foot k-foot-gap flex flex-col items-center gap-1 text-center max-w-[400px]">
+      <p class="flex items-center gap-1.5 text-[12.5px] text-[#A5A5A5]">
+        <span class="material-symbols-outlined text-[15px] text-[#D8AE54]" aria-hidden="true">shield_lock</span>
+        Your data stays in this browser.
+      </p>
+      <p class="text-[11.5px] text-[#6E6C68]">Demo sign-in for presentation only — not a security boundary for data on this device.</p>
+    </footer>
+  </main>
+
+  <script src="assets/js/pages/login.js"></script>
+</body>
+</html>

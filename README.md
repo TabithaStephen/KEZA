@@ -8,6 +8,12 @@ KEZA has a premium dark interface: deep black and charcoal surfaces, softly lit 
 
 ## Features
 
+- **Cinematic sign-in** (`login.html`) with demo authentication:
+  - email or username plus password, show/hide password and Remember me
+  - "Use demo account" to reveal or fill in the credentials
+  - a forgot-password view (no fake emails)
+  - every page protected, and Log out in the sidebar
+
 - **Add expenses** with an amount, title, category, date and optional notes, plus inline validation.
 - **Edit and delete** any expense. Every delete can be undone from the confirmation message.
 - **Six categories:** Dining & Groceries, Housing & Utilities, Transport, Shopping, Health & Wellness, and Other.
@@ -44,7 +50,7 @@ KEZA has no build step and no dependencies to install.
 
 **Option 1: open it directly**
 
-Open `index.html` in Chrome, Edge or Safari.
+Open `index.html` (or `login.html`) in Chrome, Edge or Safari and sign in with the demo account below.
 
 **Option 2: run a local server (recommended)**
 
@@ -64,6 +70,7 @@ The VS Code **Live Server** extension works too.
 
 ```
 KEZA/
+├── login.html            # Cinematic sign-in (entry point without a session)
 ├── index.html            # Overview dashboard
 ├── transactions.html     # Search, filter, sort, edit, delete
 ├── analytics.html        # Trends, category breakdown, monthly summaries
@@ -74,7 +81,9 @@ KEZA/
 ├── goals.html            # Savings goals
 └── assets/
     ├── css/keza.css                # Small global styles (icons, toast, inputs)
+    ├── css/login.css               # Sign-in screen atmosphere and form styles
     └── js/
+        ├── auth.js                 # Demo account, session, page guard, logout (central)
         ├── tailwind.config.js      # Shared dark & gold design tokens (colours, type, spacing)
         ├── format.js               # ₹ formatting, dates, HTML escaping
         ├── categories.js           # The single list of categories, icons, colours
@@ -93,8 +102,23 @@ KEZA/
             ├── settings.js
             ├── intelligence.js
             ├── goals.js
+            ├── login.js
             └── add-expense.js
 ```
+
+## Demo sign-in
+
+KEZA opens on `login.html`. The demo account is set in **one place**, `DEMO_ACCOUNT` in `assets/js/auth.js`:
+
+| Email | Username | Password |
+| --- | --- | --- |
+| `demo@keza.app` | `demo` | `Keza@2026` |
+
+- `auth.js` loads first on every page. Without a session it redirects to the login page before the page renders, then returns you to the page you asked for.
+- **Remember me** keeps the session in LocalStorage for 30 days. Without it, the session lasts until the browser tab closes. Either way, a refresh keeps you signed in.
+- **Log out** removes only `keza.session.v1`. Expenses, budget, goals and preferences are never deleted.
+
+> ⚠️ **Demonstration only.** The credentials are in client-side code and the session is a flag in browser storage. This is not real security and does not protect financial data from anyone with access to the browser. A real deployment needs a server-side identity provider.
 
 ## How the screens share data
 
@@ -169,6 +193,7 @@ The daily allowance (remaining budget ÷ days left) stays on Overview's Monthly 
 | `keza.settings.v1` | Monthly budget |
 | `keza.goals.v1` | Savings goals (separate from expenses) |
 | `keza.recurring.v1` | Confirmed and dismissed recurring suggestions |
+| `keza.session.v1` | Demo sign-in session (LocalStorage with Remember me, otherwise SessionStorage) |
 
 ## How the numbers are calculated
 
