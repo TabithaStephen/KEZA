@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEZA — Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/css/keza.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar (rendered by shell.js) -->
+    <div id="app-sidebar-slot" data-active="settings"></div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 px-4 py-5 md:px-6 md:py-6 lg:px-7">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-5">
+
+        <!-- Page Header -->
+        <header class="flex items-start gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden mt-1 inline-flex items-center justify-center w-10 h-10 rounded-full btn-ghost shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="min-w-0">
+            <p class="eyebrow">Preferences</p>
+            <h1 class="font-display text-[32px] leading-[36px] md:text-[44px] md:leading-[48px] font-semibold text-light-on-surface mt-1.5">Settings</h1>
+            <p class="font-body text-[14px] md:text-[15px] text-light-on-surface-variant mt-1">Your budget, currency and data.</p>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-5 items-start">
+
+          <!-- Monthly budget -->
+          <section aria-labelledby="budget-heading" class="k-card k-card-glow cq p-5 md:p-6 flex flex-col gap-5">
+            <header class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[22px] text-gold-300 shrink-0" aria-hidden="true">savings</span>
+              <div class="min-w-0">
+                <h2 id="budget-heading" class="font-body text-title-lg text-light-on-surface whitespace-nowrap">Monthly budget</h2>
+                <p class="font-body text-[13px] text-light-on-surface-variant">Used for budget progress on Overview, Analytics and Add Expense.</p>
+              </div>
+            </header>
+
+            <form id="budget-form" class="flex flex-col gap-2" novalidate>
+              <label for="budget-input" class="font-label text-[13.5px] text-[#CFC9BE]">Budget per month (INR)</label>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <div class="flex-1 min-w-0 flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-ink-900 border border-gold-400/20 focus-within:border-gold-300 focus-within:shadow-[0_0_0_3px_rgba(212,160,74,0.18)] transition-all duration-state-change">
+                  <span class="font-display text-[26px] leading-none text-gold-300 select-none">₹</span>
+                  <input id="budget-input" name="monthlyBudget" type="number" inputmode="numeric" min="100" step="100" required class="w-full min-w-0 border-0 bg-transparent p-0 font-body text-[24px] font-medium text-light-on-surface tabular-nums focus:ring-0 focus:outline-none">
+                </div>
+                <button type="submit" class="btn-gold shrink-0 inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full font-label text-[14px] font-semibold whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-200">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                  <span>Save budget</span>
+                </button>
+              </div>
+              <p data-error-for="monthlyBudget" class="hidden font-body text-body-sm text-light-error"></p>
+              <p id="budget-preview" class="font-body text-[12.5px] text-light-on-surface-variant tabular-nums"></p>
+            </form>
+
+            <div class="flex items-center gap-5 pt-4 border-t border-white/[0.06]">
+              <div id="budget-ring" class="shrink-0"></div>
+              <dl class="flex-1 min-w-0 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2">
+                <dt id="usage-month" class="font-body text-[13.5px] text-[#CFC9BE] truncate">This month</dt>
+                <dd id="usage-spent" class="font-body text-[14px] font-medium text-light-on-surface tabular-nums text-right whitespace-nowrap"></dd>
+                <dt class="font-body text-[13.5px] text-[#CFC9BE] truncate">Current budget</dt>
+                <dd id="usage-budget" class="font-body text-[14px] font-medium text-light-on-surface tabular-nums text-right whitespace-nowrap"></dd>
+                <dt id="usage-left-label" class="font-body text-[13.5px] text-[#CFC9BE] truncate">Remaining</dt>
+                <dd id="usage-left" class="font-body text-[14px] font-medium text-gold-200 tabular-nums text-right whitespace-nowrap"></dd>
+              </dl>
+            </div>
+          </section>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-5 min-w-0 items-start">
+
+            <!-- Currency -->
+            <section aria-labelledby="currency-heading" class="k-card p-5 flex flex-col gap-3">
+              <header class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[22px] text-gold-300 shrink-0" aria-hidden="true">currency_rupee</span>
+                <h2 id="currency-heading" class="font-body text-title-lg text-light-on-surface whitespace-nowrap">Currency</h2>
+              </header>
+              <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-ink-900 border border-white/[0.07]">
+                <div class="min-w-0">
+                  <p class="font-body text-[14px] font-medium text-light-on-surface">Indian Rupee</p>
+                  <p class="font-body text-[12.5px] text-light-on-surface-variant">INR · Indian digit grouping</p>
+                </div>
+                <span class="shrink-0 font-display text-[26px] leading-none text-gold-300">₹</span>
+              </div>
+              <p class="font-body text-[12.5px] text-light-on-surface-variant">All amounts are recorded and shown in rupees, e.g. <span id="currency-example" class="text-[#CFC9BE] tabular-nums"></span>.</p>
+            </section>
+
+            <!-- Data -->
+            <section aria-labelledby="data-heading" class="k-card p-5 flex flex-col gap-3">
+              <header class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[22px] text-gold-300 shrink-0" aria-hidden="true">database</span>
+                <h2 id="data-heading" class="font-body text-title-lg text-light-on-surface whitespace-nowrap">Data</h2>
+              </header>
+              <dl class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2">
+                <dt class="font-body text-[13.5px] text-[#CFC9BE]">Your expenses</dt>
+                <dd id="data-own" class="font-body text-[14px] font-medium text-light-on-surface tabular-nums text-right"></dd>
+                <dt class="font-body text-[13.5px] text-[#CFC9BE]">Sample expenses</dt>
+                <dd id="data-sample" class="font-body text-[14px] font-medium text-light-on-surface tabular-nums text-right"></dd>
+              </dl>
+              <p class="font-body text-[12.5px] text-light-on-surface-variant">Saved privately in this browser. Clearing sample data keeps everything you added yourself.</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button id="clear-sample-btn" type="button" class="hidden btn-ghost inline-flex items-center gap-2 px-4 py-2 rounded-full font-label text-[13.5px] whitespace-nowrap hover:!border-earth-terracotta/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-[18px] text-earth-terracotta" aria-hidden="true">delete_sweep</span>
+                  <span>Clear sample data</span>
+                </button>
+                <button id="load-sample-btn" type="button" class="hidden btn-ghost inline-flex items-center gap-2 px-4 py-2 rounded-full font-label text-[13.5px] whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-[18px] text-gold-300" aria-hidden="true">dataset</span>
+                  <span>Load sample data</span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/categories.js"></script>
+  <script src="assets/js/sample-data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/stats.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/pages/settings.js"></script>
+</body>
+</html>

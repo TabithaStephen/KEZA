@@ -11,6 +11,8 @@
     overview: { href: 'index.html', label: 'Overview' },
     transactions: { href: 'transactions.html', label: 'Transactions' },
     analytics: { href: 'analytics.html', label: 'Analytics' },
+    categories: { href: 'categories.html', label: 'Categories' },
+    settings: { href: 'settings.html', label: 'Settings' },
   };
 
   const PILL_BASE = 'category-pill flex items-center gap-2 px-3.5 py-2 rounded-full border whitespace-nowrap transition-colors duration-state-change ease-state-change peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold-300';

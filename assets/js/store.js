@@ -190,6 +190,36 @@
     return Object.assign({}, DEFAULT_SETTINGS, readJSON(SETTINGS_KEY, {}));
   }
 
+  /**
+   * Updates settings (currently the monthly budget, in ₹).
+   * Returns { ok, errors, settings } like add/update do.
+   */
+  function updateSettings(input) {
+    const budget = Math.round(Number(input.monthlyBudget));
+    if (!input.monthlyBudget && input.monthlyBudget !== 0) {
+      return { ok: false, errors: { monthlyBudget: 'Enter a monthly budget.' } };
+    }
+    if (!isFinite(budget) || budget < 100) {
+      return { ok: false, errors: { monthlyBudget: 'Budget must be at least ₹100.' } };
+    }
+    if (budget > 100000000) {
+      return { ok: false, errors: { monthlyBudget: 'That budget looks too large.' } };
+    }
+    const next = Object.assign(getSettings(), { monthlyBudget: budget });
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
+    } catch (err) {
+      return { ok: false, errors: { monthlyBudget: 'Could not save — browser storage is unavailable.' } };
+    }
+    notify();
+    return { ok: true, settings: next };
+  }
+
+  /** Number of demo entries currently stored. */
+  function sampleCount() {
+    return expenses.filter(function (e) { return e.sample; }).length;
+  }
+
   function subscribe(fn) {
     listeners.push(fn);
   }
@@ -199,6 +229,8 @@
     if (event.key === EXPENSES_KEY || event.key === null) {
       load();
       notify();
+    } else if (event.key === SETTINGS_KEY) {
+      notify();
     }
   });
 
@@ -206,6 +238,6 @@
 
   KEZA.store = {
     getAll, get, add, update, remove, restore, validate,
-    hasSampleData, clearSampleData, loadSampleData, getSettings, subscribe,
+    hasSampleData, sampleCount, clearSampleData, loadSampleData, getSettings, updateSettings, subscribe,
   };
 })();

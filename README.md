@@ -13,6 +13,8 @@ KEZA has a premium dark interface: deep black and charcoal surfaces, softly lit 
 - **Add Expense** has a live budget check that shows how the new expense affects this month's budget and its category.
 - **Overview dashboard:** total spending with a trend sparkline, monthly budget usage (₹35,000 by default), average daily spend, a 6- or 12-month spending chart, a budget progress ring with a daily allowance and on-track guidance, recent transactions with quick delete (and Undo), top categories for this month or last month, and a spending insight.
 - **Analytics:** monthly expenditure, change from the previous month, average daily spend, highest category, a six-month trend line (peak month, lowest month, comparison with the six-month average), a category breakdown, and a monthly summaries table.
+- **Categories:** every category with its icon, colour, monthly total, share of spending, entry count and change from the previous month, for any month you choose. Each card links to the matching transactions.
+- **Settings:** change the monthly budget (saved and used across every screen), see currency details (INR, ₹, Indian digit grouping), and manage sample data with a confirmation step.
 - **Persistent storage:** everything is saved in your browser's LocalStorage, and open tabs stay in sync.
 - **Sample data:** realistic demo data loads on first launch. **Clear sample data** in the sidebar removes it (with Undo) and leaves your own entries untouched.
 - **Responsive** layouts for desktop, tablet and mobile, including a slide-in navigation menu.
@@ -58,7 +60,9 @@ KEZA/
 ├── index.html            # Overview dashboard
 ├── transactions.html     # Search, filter, sort, edit, delete
 ├── analytics.html        # Trends, category breakdown, monthly summaries
-├── add-expense.html      # Add expense form
+├── add-expense.html      # Add expense form + live budget check
+├── categories.html       # Per-category totals and shares by month
+├── settings.html         # Monthly budget, currency, sample data
 └── assets/
     ├── css/keza.css                # Small global styles (icons, toast, inputs)
     └── js/
@@ -74,6 +78,8 @@ KEZA/
             ├── overview.js
             ├── transactions.js
             ├── analytics.js
+            ├── categories.js
+            ├── settings.js
             └── add-expense.js
 ```
 
@@ -109,7 +115,7 @@ Each expense is stored as:
 
 ## Personalising
 
-The name and initials in the sidebar and greeting are set in `PROFILE` at the top of `assets/js/shell.js`. The monthly budget defaults to ₹35,000 (`DEFAULT_SETTINGS` in `assets/js/store.js`).
+The name and initials in the sidebar and greeting are set in `PROFILE` at the top of `assets/js/shell.js`. Change the monthly budget on the **Settings** page; it defaults to ₹35,000 and is saved under the `keza.settings.v1` LocalStorage key.
 
 ## Resetting the app
 

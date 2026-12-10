@@ -17,8 +17,8 @@
     { id: 'overview', label: 'Overview', icon: 'home', href: 'index.html' },
     { id: 'transactions', label: 'Transactions', icon: 'tune', href: 'transactions.html' },
     { id: 'analytics', label: 'Analytics', icon: 'bar_chart', href: 'analytics.html' },
-    { id: 'categories', label: 'Categories', icon: 'grid_view', soon: true },
-    { id: 'settings', label: 'Settings', icon: 'settings', soon: true },
+    { id: 'categories', label: 'Categories', icon: 'grid_view', href: 'categories.html' },
+    { id: 'settings', label: 'Settings', icon: 'settings', href: 'settings.html' },
   ];
 
   const LINK_BASE = 'flex items-center gap-3 px-4 py-2.5 rounded-full font-label text-[14px] leading-5 whitespace-nowrap';
@@ -26,13 +26,6 @@
   const LINK_ACTIVE = LINK_BASE + ' btn-gold font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-200';
 
   function navItem(item, active) {
-    if (item.soon) {
-      return '<li><span aria-disabled="true" title="Coming soon" class="' + LINK_BASE + ' text-light-outline cursor-not-allowed">' +
-        '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + item.icon + '</span>' +
-        '<span class="flex-1">' + item.label + '</span>' +
-        '<span class="font-label text-[10px] leading-4 text-light-outline/80 px-1.5 rounded-full border border-white/[0.06]">Soon</span>' +
-        '</span></li>';
-    }
     if (item.id === active) {
       return '<li><a href="' + item.href + '" aria-current="page" class="' + LINK_ACTIVE + '">' +
         '<span class="material-symbols-outlined icon-filled text-[20px]" aria-hidden="true">' + item.icon + '</span>' +
@@ -116,16 +109,11 @@
       if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) close();
     });
 
-    // Sample data: clear (with Undo) or load it again.
+    // Sample data: clear (after confirmation, with Undo) or load it again.
     const sampleBtn = document.getElementById('sample-data-btn');
     sampleBtn.addEventListener('click', function () {
-      if (KEZA.store.hasSampleData()) {
-        const removed = KEZA.store.clearSampleData();
-        toast('Sample data cleared (' + removed.length + ' entries).', {
-          actionLabel: 'Undo',
-          onAction: function () { KEZA.store.restore(removed); },
-        });
-      } else {
+      if (KEZA.store.hasSampleData()) confirmClearSample();
+      else {
         KEZA.store.loadSampleData();
         toast('Sample data loaded.');
       }
@@ -137,6 +125,71 @@
   function updateSampleButton() {
     const label = document.getElementById('sample-data-label');
     if (label) label.textContent = KEZA.store.hasSampleData() ? 'Clear sample data' : 'Load sample data';
+  }
+
+  // ---------- confirmation dialog ----------
+
+  /**
+   * Shared confirm dialog in the KEZA style (window.confirm is avoided).
+   * confirmDialog({ title, text, confirmLabel, onConfirm })
+   */
+  function confirmDialog(opts) {
+    let modal = document.getElementById('confirm-modal');
+    if (modal) modal.remove();
+    modal = document.createElement('div');
+    modal.id = 'confirm-modal';
+    modal.className = 'fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm';
+    modal.setAttribute('role', 'alertdialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'confirm-title');
+    modal.setAttribute('aria-describedby', 'confirm-text');
+    modal.innerHTML =
+      '<div class="k-card w-full max-w-sm p-5 md:p-6 flex flex-col gap-4">' +
+        '<div class="flex items-start gap-3">' +
+          '<span class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-earth-terracotta/15 text-earth-terracotta" aria-hidden="true">' +
+            '<span class="material-symbols-outlined text-[20px]">delete_sweep</span>' +
+          '</span>' +
+          '<div class="min-w-0">' +
+            '<h2 id="confirm-title" class="font-body text-title-lg text-light-on-surface"></h2>' +
+            '<p id="confirm-text" class="font-body text-[13.5px] text-light-on-surface-variant mt-1"></p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2">' +
+          '<button id="confirm-cancel" type="button" class="btn-ghost px-5 py-2.5 rounded-full font-label text-[14px]">Cancel</button>' +
+          '<button id="confirm-ok" type="button" class="px-5 py-2.5 rounded-full font-label text-[14px] font-semibold bg-earth-terracotta text-ink-900 hover:brightness-110 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-earth-terracotta"></button>' +
+        '</div>' +
+      '</div>';
+    modal.querySelector('#confirm-title').textContent = opts.title;
+    modal.querySelector('#confirm-text').textContent = opts.text;
+    modal.querySelector('#confirm-ok').textContent = opts.confirmLabel || 'Confirm';
+    document.body.appendChild(modal);
+
+    const close = openModal(modal);
+    modal.querySelector('#confirm-cancel').focus();
+    modal.querySelector('#confirm-cancel').addEventListener('click', close);
+    modal.querySelector('#confirm-ok').addEventListener('click', function () {
+      close();
+      opts.onConfirm();
+    });
+  }
+
+  /** Asks first, then removes demo entries (your own are kept) with Undo. */
+  function confirmClearSample() {
+    const sample = KEZA.store.sampleCount();
+    const own = KEZA.store.getAll().length - sample;
+    confirmDialog({
+      title: 'Clear sample data?',
+      text: 'This removes ' + sample + ' sample ' + (sample === 1 ? 'entry' : 'entries') + '. Your own ' +
+        own + (own === 1 ? ' expense is' : ' expenses are') + ' kept.',
+      confirmLabel: 'Clear sample data',
+      onConfirm: function () {
+        const removed = KEZA.store.clearSampleData();
+        toast('Sample data cleared (' + removed.length + ' entries).', {
+          actionLabel: 'Undo',
+          onAction: function () { KEZA.store.restore(removed); },
+        });
+      },
+    });
   }
 
   // ---------- toast ----------
@@ -243,7 +296,7 @@
   }
 
   KEZA.PROFILE = PROFILE;
-  KEZA.shell = { renderSidebar, toast, setFlash, showFlash, openModal, categoryOptions, showErrors };
+  KEZA.shell = { renderSidebar, confirmDialog, confirmClearSample, toast, setFlash, showFlash, openModal, categoryOptions, showErrors };
 
   document.addEventListener('DOMContentLoaded', function () {
     renderSidebar();

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEZA — Categories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/css/keza.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar (rendered by shell.js) -->
+    <div id="app-sidebar-slot" data-active="categories"></div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 px-4 py-5 md:px-6 md:py-6 lg:px-7">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-5">
+
+        <!-- Page Header -->
+        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="flex items-start gap-3 min-w-0">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden mt-1 inline-flex items-center justify-center w-10 h-10 rounded-full btn-ghost shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div class="min-w-0">
+              <p class="eyebrow">Where it goes</p>
+              <h1 class="font-display text-[32px] leading-[36px] md:text-[44px] md:leading-[48px] font-semibold text-light-on-surface mt-1.5">Categories</h1>
+              <p class="font-body text-[14px] md:text-[15px] text-light-on-surface-variant mt-1">How each category contributes to your spending.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 self-start shrink-0">
+            <select id="month-select" class="pill-select !py-2" aria-label="Choose month"></select>
+            <a href="add-expense.html?from=categories" class="btn-gold shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-label text-[14px] font-semibold whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-200">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+              <span>Add Expense</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Month summary -->
+        <section aria-label="Month summary" class="k-card k-card-glow cq p-5">
+          <div class="cq-row gap-6">
+            <div class="relative w-[132px] h-[132px] shrink-0">
+              <div class="chart-box h-[132px]">
+                <canvas id="categories-doughnut" role="img" aria-label="Share of spending by category"></canvas>
+              </div>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                <span id="sum-total" class="font-body text-[18px] font-medium text-gold-200 tabular-nums leading-6">₹0</span>
+                <span id="sum-month" class="font-body text-[11.5px] text-light-on-surface-variant"></span>
+              </div>
+            </div>
+            <dl class="w-full min-w-0 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="min-w-0">
+                <dt class="font-body text-[12.5px] text-light-on-surface-variant whitespace-nowrap">Total spent</dt>
+                <dd id="sum-total-2" class="font-body text-stat-md text-light-on-surface tabular-nums whitespace-nowrap">₹0</dd>
+                <dd id="sum-change" class="font-body text-[12.5px] text-light-on-surface-variant tabular-nums"></dd>
+              </div>
+              <div class="min-w-0">
+                <dt class="font-body text-[12.5px] text-light-on-surface-variant whitespace-nowrap">Top category</dt>
+                <dd id="sum-top" class="font-body text-[17px] font-medium text-light-on-surface truncate mt-1">—</dd>
+                <dd id="sum-top-share" class="font-body text-[12.5px] text-gold-300 tabular-nums"></dd>
+              </div>
+              <div class="min-w-0">
+                <dt class="font-body text-[12.5px] text-light-on-surface-variant whitespace-nowrap">Categories used</dt>
+                <dd id="sum-used" class="font-body text-stat-md text-light-on-surface tabular-nums">0</dd>
+                <dd id="sum-entries" class="font-body text-[12.5px] text-light-on-surface-variant tabular-nums"></dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- One card per category (rendered from categories.js) -->
+        <section aria-label="Spending per category">
+          <ul id="category-cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></ul>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/categories.js"></script>
+  <script src="assets/js/sample-data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/stats.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/pages/categories.js"></script>
+</body>
+</html>
