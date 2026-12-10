@@ -66,6 +66,17 @@ The VS Code **Live Server** extension works too.
 
 > An internet connection is needed the first time the app loads, to fetch Tailwind, Chart.js and Google Fonts from their CDNs. Without Chart.js the charts show a short notice and the rest of the app still works.
 
+## Deploy on Vercel
+
+KEZA is a static site with no build step:
+
+1. Push the repository to GitHub.
+2. In Vercel choose **Add New → Project**, then import the repository.
+3. Use **Framework Preset: Other**. Leave **Build Command** empty, and set **Output Directory** to `./` (the repository root).
+4. Deploy. `index.html` is served at `/`; without a session it sends visitors to `login.html`.
+
+Every page is a real file (`/transactions.html`, `/analytics.html` and so on), so links and page refreshes work without any rewrite rules. All data stays in each visitor's own browser.
+
 ## Project structure
 
 ```
