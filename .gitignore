@@ -1,0 +1,29 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Dependencies / build output (not used today, kept for safety)
+node_modules/
+dist/
+build/
+
+# Logs & test artifacts
+*.log
+npm-debug.log*
+test-results/
+playwright-report/
+screenshots/

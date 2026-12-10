@@ -1,0 +1,61 @@
+/* KEZA — small global styles that Tailwind utilities don't cover. */
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.icon-filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide number-input spinners (from the Add Expense design). */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Chart canvases fill their sized wrapper. */
+.chart-box {
+  position: relative;
+  width: 100%;
+}
+.chart-box canvas {
+  display: block;
+}
+
+/* Toast (undo / confirmation messages). */
+.keza-toast {
+  animation: keza-toast-in 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes keza-toast-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Keep the body from scrolling behind open modals / mobile menu. */
+body.no-scroll {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEZA — Analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/css/keza.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar (rendered by shell.js) -->
+    <div id="app-sidebar-slot" data-active="analytics"></div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 px-gutter-md py-gutter-lg md:px-gutter-xl md:py-gutter-xl">
+      <div class="max-w-[1120px] mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Page Header -->
+        <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <p id="period-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums mb-gutter-xs"></p>
+              <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">Analytics</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">Understand where your money goes and how your spending pace shifts over time.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <a href="add-expense.html?from=analytics" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-darker-forest active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Add Expense</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Top Metrics Row -->
+        <section aria-label="Key spending indicators" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+
+          <!-- 1. Monthly Expenditure -->
+          <article class="h-full rounded-lg bg-light-primary text-light-on-primary p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-soft-sage">Monthly expenditure</h2>
+              <span class="material-symbols-outlined text-[18px] text-soft-sage shrink-0" aria-hidden="true">account_balance_wallet</span>
+            </header>
+            <div>
+              <p id="m-total" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-primary tabular-nums">₹0</p>
+              <p id="m-budget-share" data-design-text-token="body-sm" class="font-body text-body-sm text-soft-sage mt-1 tabular-nums"></p>
+            </div>
+            <div class="pt-gutter-sm border-t border-soft-sage/20 flex items-center justify-between gap-gutter-xs">
+              <span id="m-period" data-design-text-token="label-md" class="font-label text-label-md text-soft-sage"></span>
+              <span id="m-left" data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary tabular-nums"></span>
+            </div>
+          </article>
+
+          <!-- 2. Previous Month Comparison -->
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">vs. Previous month</h2>
+              <span class="w-8 h-8 rounded-DEFAULT bg-light-surface-container flex items-center justify-center text-light-primary shrink-0" aria-hidden="true">
+                <span id="c-icon" class="material-symbols-outlined text-[18px]">trending_down</span>
+              </span>
+            </header>
+            <div>
+              <p id="c-change" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-primary tabular-nums">—</p>
+              <p id="c-diff" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1 tabular-nums"></p>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-xs">
+              <span id="c-prev-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant"></span>
+              <span id="c-prev-total" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums"></span>
+            </div>
+          </article>
+
+          <!-- 3. Average Daily Expenditure -->
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Average daily spend</h2>
+              <span class="w-8 h-8 rounded-DEFAULT bg-light-surface-container flex items-center justify-center text-light-primary shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">today</span>
+              </span>
+            </header>
+            <div>
+              <p id="d-avg" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface tabular-nums">₹0</p>
+              <p id="d-days" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1 tabular-nums"></p>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-xs">
+              <span id="d-prev-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant"></span>
+              <span id="d-prev" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums"></span>
+            </div>
+          </article>
+
+          <!-- 4. Highest Spending Category -->
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Highest category</h2>
+              <span class="w-8 h-8 rounded-DEFAULT bg-light-surface-container flex items-center justify-center text-light-primary shrink-0" aria-hidden="true">
+                <span id="h-icon" class="material-symbols-outlined text-[18px]">restaurant</span>
+              </span>
+            </header>
+            <div>
+              <p id="h-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">—</p>
+              <p id="h-detail" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1 tabular-nums"></p>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Transactions</span>
+              <span id="h-count" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums"></span>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Primary Visualizations Grid -->
+        <section aria-label="Spending trends and category breakdown" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Monthly Spending Trend -->
+          <article class="lg:col-span-7 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Monthly spending trend</h2>
+                <p id="trend-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant"></p>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant self-start sm:self-auto">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">6-mo avg:</span>
+                <span id="trend-avg" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹0</span>
+              </div>
+            </header>
+
+            <div class="chart-box h-64">
+              <canvas id="trend-chart" role="img" aria-label="Monthly spending trend for the last six months"></canvas>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-2 sm:grid-cols-3 gap-gutter-md">
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Peak month</p>
+                <p id="peak-month" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">—</p>
+              </div>
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Lowest month</p>
+                <p id="low-month" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">—</p>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <p id="vs-avg-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">vs. 6-mo avg</p>
+                <p id="vs-avg" data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">—</p>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Category Breakdown -->
+          <article class="lg:col-span-5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <header>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Category breakdown</h2>
+              <p id="breakdown-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant"></p>
+            </header>
+
+            <div class="flex items-center justify-center py-gutter-xs">
+              <div class="relative w-44 h-44">
+                <div class="chart-box h-44">
+                  <canvas id="breakdown-doughnut" role="img" aria-label="Category-wise spending this month"></canvas>
+                </div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                  <span id="breakdown-month" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant"></span>
+                  <span id="breakdown-total" data-design-text-token="headline-md" class="font-display text-headline-md text-light-on-surface tabular-nums">₹0</span>
+                </div>
+              </div>
+            </div>
+
+            <ul id="breakdown-list" class="flex flex-col gap-gutter-md"></ul>
+          </article>
+
+        </section>
+
+        <!-- Monthly Summaries -->
+        <section aria-labelledby="monthly-summary-heading" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 id="monthly-summary-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Monthly summaries</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Totals, entries and top category for each month in the window</p>
+            </div>
+          </header>
+          <div class="hidden md:grid md:grid-cols-12 gap-gutter-md px-gutter-lg py-3 bg-light-surface-container-low border-b border-light-outline-variant">
+            <span data-design-text-token="label-md" class="md:col-span-3 font-label text-label-md text-light-on-surface-variant">Month</span>
+            <span data-design-text-token="label-md" class="md:col-span-2 font-label text-label-md text-light-on-surface-variant">Entries</span>
+            <span data-design-text-token="label-md" class="md:col-span-3 font-label text-label-md text-light-on-surface-variant">Top category</span>
+            <span data-design-text-token="label-md" class="md:col-span-2 font-label text-label-md text-light-on-surface-variant">Budget used</span>
+            <span data-design-text-token="label-md" class="md:col-span-2 text-right font-label text-label-md text-light-on-surface-variant">Total</span>
+          </div>
+          <ul id="monthly-summary-list" class="divide-y divide-light-outline-variant"></ul>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/categories.js"></script>
+  <script src="assets/js/sample-data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/stats.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/pages/analytics.js"></script>
+</body>
+</html>

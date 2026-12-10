@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEZA — Transactions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/css/keza.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar (rendered by shell.js) -->
+    <div id="app-sidebar-slot" data-active="transactions"></div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 px-gutter-md py-gutter-lg md:px-gutter-xl md:py-gutter-xl">
+      <div class="max-w-[1120px] mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">Transactions</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">Review, search, and organize every recorded expense.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <a href="add-expense.html?from=transactions" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-darker-forest active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Add Expense</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Search, Filter & Sort Controls Bar -->
+        <section aria-label="Search and filters" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-gutter-sm items-center">
+            <div class="sm:col-span-2 md:col-span-5 relative">
+              <span class="material-symbols-outlined text-[18px] text-light-outline absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="search-input" type="search" aria-label="Search transactions" placeholder="Search by expense title..." class="w-full pl-10 pr-gutter-md py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary transition-colors duration-state-change ease-state-change">
+            </div>
+
+            <div class="sm:col-span-2 md:col-span-3">
+              <select id="category-filter" aria-label="Filter by category" class="w-full py-2.5 px-3 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary transition-colors duration-state-change ease-state-change"></select>
+            </div>
+
+            <div class="md:col-span-2">
+              <select id="month-filter" aria-label="Filter by month" class="w-full py-2.5 px-3 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary transition-colors duration-state-change ease-state-change"></select>
+            </div>
+
+            <div class="md:col-span-2">
+              <select id="sort-select" aria-label="Sort transactions" class="w-full py-2.5 px-3 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <option value="date-desc">Newest first</option>
+                <option value="date-asc">Oldest first</option>
+                <option value="amount-desc">Highest amount</option>
+                <option value="amount-asc">Lowest amount</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Summary Strip -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <p id="results-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" aria-live="polite"></p>
+            <button id="clear-filters-btn" type="button" class="hidden font-label text-label-md text-light-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+              <span data-design-text-token="label-md">Reset filters</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Transactions List Card -->
+        <section aria-label="Transaction ledger" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <div class="hidden md:grid md:grid-cols-12 gap-gutter-md px-gutter-lg py-3 bg-light-surface-container-low border-b border-light-outline-variant">
+            <span data-design-text-token="label-md" class="md:col-span-5 font-label text-label-md text-light-on-surface-variant">Expense</span>
+            <span data-design-text-token="label-md" class="md:col-span-3 font-label text-label-md text-light-on-surface-variant">Category</span>
+            <span data-design-text-token="label-md" class="md:col-span-2 font-label text-label-md text-light-on-surface-variant">Date</span>
+            <span data-design-text-token="label-md" class="md:col-span-2 text-right font-label text-label-md text-light-on-surface-variant">Amount &amp; Actions</span>
+          </div>
+
+          <ul id="ledger-list" class="divide-y divide-light-outline-variant"></ul>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="hidden px-gutter-lg py-section flex-col items-center justify-center text-center gap-gutter-md">
+            <span class="w-12 h-12 rounded-lg bg-light-surface-container flex items-center justify-center text-light-primary" aria-hidden="true">
+              <span class="material-symbols-outlined text-[24px]">receipt_long</span>
+            </span>
+            <div class="max-w-sm">
+              <h2 id="empty-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">No matching transactions</h2>
+              <p id="empty-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1 text-pretty">Try clearing your search or adjusting the category and month filters.</p>
+            </div>
+            <button id="empty-reset-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Reset filters</span>
+            </button>
+            <a id="empty-add-link" href="add-expense.html?from=transactions" class="hidden inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-darker-forest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Add your first expense</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Transaction Modal -->
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-gutter-md bg-darker-forest/40" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="w-full max-w-md max-h-full overflow-y-auto rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 id="edit-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Edit transaction</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Update the details for this entry.</p>
+        </div>
+        <button id="close-edit-btn" type="button" aria-label="Close edit dialog" class="w-9 h-9 rounded-DEFAULT flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="edit-form" class="flex flex-col gap-gutter-md" novalidate>
+        <input id="edit-id" name="id" type="hidden">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="edit-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Expense title</label>
+          <input id="edit-title" name="title" type="text" required maxlength="80" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          <p data-error-for="title" class="hidden font-body text-body-sm text-light-error"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="edit-amount" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Amount (₹)</label>
+            <input id="edit-amount" name="amount" type="number" inputmode="decimal" min="1" step="0.01" required class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+            <p data-error-for="amount" class="hidden font-body text-body-sm text-light-error"></p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="edit-category" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Category</label>
+            <select id="edit-category" name="category" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"></select>
+            <p data-error-for="category" class="hidden font-body text-body-sm text-light-error"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="edit-date" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Date</label>
+          <input id="edit-date" name="date" type="date" required class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+          <p data-error-for="date" class="hidden font-body text-body-sm text-light-error"></p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label for="edit-notes" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Notes</label>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Optional</span>
+          </div>
+          <textarea id="edit-notes" name="notes" rows="2" maxlength="240" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary resize-none"></textarea>
+          <p data-error-for="notes" class="hidden font-body text-body-sm text-light-error"></p>
+        </div>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button id="cancel-edit-btn" type="button" class="px-gutter-md py-2.5 rounded-DEFAULT border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <button type="submit" class="px-gutter-lg py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-darker-forest">
+            <span data-design-text-token="label-lg">Save Changes</span>
+          </button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/categories.js"></script>
+  <script src="assets/js/sample-data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/stats.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/pages/transactions.js"></script>
+</body>
+</html>
