@@ -1,4 +1,20 @@
-/* KEZA — small global styles that Tailwind utilities don't cover. */
+/* KEZA — global styles for the dark & gold theme that Tailwind utilities don't cover. */
+
+:root {
+  color-scheme: dark; /* dark native date pickers, selects and scrollbars */
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(212, 160, 74, 0.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(212, 160, 74, 0.04), transparent 60%),
+    #0B0B0C;
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(212, 160, 74, 0.35);
+}
 
 .material-symbols-outlined {
   display: inline-block;
@@ -20,7 +36,121 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Hide number-input spinners (from the Add Expense design). */
+/* ---------- Cards ---------- */
+.k-card {
+  background: linear-gradient(180deg, #171718 0%, #121213 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.035) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.75);
+}
+
+/* Card with a soft gold glow (used for highlight cards). */
+.k-card-glow {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(212, 160, 74, 0.12), transparent 55%),
+    linear-gradient(180deg, #19170F 0%, #121213 100%);
+  border-color: rgba(226, 182, 95, 0.18);
+}
+
+/* ---------- Gold elements ---------- */
+.btn-gold {
+  background: linear-gradient(180deg, #E8BE68 0%, #C4923A 100%);
+  color: #16120A;
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.35) inset, 0 10px 24px -10px rgba(212, 160, 74, 0.6);
+  transition: filter 150ms ease-out, transform 150ms ease-out;
+}
+.btn-gold:hover {
+  filter: brightness(1.06);
+}
+.btn-gold:active {
+  transform: scale(0.98);
+}
+
+.btn-ghost {
+  background: #1A1A1C;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #F2EEE6;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+.btn-ghost:hover {
+  background: #222224;
+  border-color: rgba(226, 182, 95, 0.35);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(180deg, #F0CF86 0%, #C99637 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Round icon chip with a dark-gold fill (transaction icons, card icons). */
+.icon-chip {
+  background: radial-gradient(circle at 30% 25%, #3A2D14 0%, #241C0E 70%);
+  color: #E2B65F;
+  border: 1px solid rgba(226, 182, 95, 0.12);
+}
+
+/* Small eyebrow above page titles: "DECEMBER 2026 ———" */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #CFC9BE;
+}
+@media (min-width: 640px) {
+  .eyebrow { font-size: 13px; }
+}
+.eyebrow::after {
+  flex-shrink: 0;
+  content: '';
+  width: clamp(32px, 10vw, 140px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(226, 182, 95, 0.45), transparent);
+}
+
+/* Gold pill selects in card headers ("Last 6 Months"). */
+.pill-select {
+  appearance: none;
+  background: #1A1A1C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23CFC9BE' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  padding: 6px 32px 6px 14px;
+  font-size: 13px;
+  color: #E7E2D9;
+  cursor: pointer;
+}
+.pill-select:focus {
+  outline: 2px solid #D9A94E;
+  outline-offset: 2px;
+  box-shadow: none;
+  border-color: rgba(226, 182, 95, 0.5);
+}
+
+/* Form controls on dark cards (overrides @tailwind/forms white defaults). */
+.k-input {
+  background-color: #111112 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  color: #F2EEE6;
+  border-radius: 12px;
+}
+.k-input::placeholder {
+  color: #6F6B64;
+}
+.k-input:focus {
+  border-color: #D9A94E !important;
+  box-shadow: 0 0 0 3px rgba(212, 160, 74, 0.18) !important;
+  outline: none;
+}
+select.k-input option {
+  background: #141415;
+  color: #F2EEE6;
+}
+
+/* Hide number-input spinners. */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -37,6 +167,12 @@ input[type="number"] {
 }
 .chart-box canvas {
   display: block;
+}
+
+/* Thin, dark scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2B2B2E transparent;
 }
 
 /* Toast (undo / confirmation messages). */

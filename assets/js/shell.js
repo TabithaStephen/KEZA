@@ -10,35 +10,37 @@
   const KEZA = (window.KEZA = window.KEZA || {});
   const FLASH_KEY = 'keza.flash';
 
+  /** The person this ledger belongs to (shown in the sidebar and greeting). */
+  const PROFILE = { name: 'Tabitha', initials: 'TS' };
+
   const NAV = [
-    { id: 'overview', label: 'Overview', icon: 'dashboard', href: 'index.html' },
-    { id: 'transactions', label: 'Transactions', icon: 'receipt_long', href: 'transactions.html' },
+    { id: 'overview', label: 'Overview', icon: 'home', href: 'index.html' },
+    { id: 'transactions', label: 'Transactions', icon: 'tune', href: 'transactions.html' },
     { id: 'analytics', label: 'Analytics', icon: 'bar_chart', href: 'analytics.html' },
-    { id: 'categories', label: 'Categories', icon: 'category', soon: true },
+    { id: 'categories', label: 'Categories', icon: 'grid_view', soon: true },
     { id: 'settings', label: 'Settings', icon: 'settings', soon: true },
   ];
 
-  const LINK_BASE = 'flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-DEFAULT font-label text-label-lg';
-  const LINK_IDLE = LINK_BASE + ' text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
-  const LINK_ACTIVE = 'relative ' + LINK_BASE + ' bg-light-surface-container text-light-primary';
+  const LINK_BASE = 'flex items-center gap-gutter-md px-5 py-3 rounded-full font-label text-[15px] leading-5';
+  const LINK_IDLE = LINK_BASE + ' text-light-on-surface-variant hover:bg-white/[0.04] hover:text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+  const LINK_ACTIVE = LINK_BASE + ' btn-gold font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-200';
 
   function navItem(item, active) {
     if (item.soon) {
       return '<li><span aria-disabled="true" title="Coming soon" class="' + LINK_BASE + ' text-light-outline cursor-not-allowed">' +
-        '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + item.icon + '</span>' +
-        '<span data-design-text-token="label-lg" class="flex-1">' + item.label + '</span>' +
-        '<span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline">Soon</span>' +
+        '<span class="material-symbols-outlined text-[22px]" aria-hidden="true">' + item.icon + '</span>' +
+        '<span class="flex-1">' + item.label + '</span>' +
+        '<span class="font-label text-label-sm text-light-outline/80 px-2 py-0.5 rounded-full border border-white/[0.06]">Soon</span>' +
         '</span></li>';
     }
     if (item.id === active) {
       return '<li><a href="' + item.href + '" aria-current="page" class="' + LINK_ACTIVE + '">' +
-        '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-light-primary" aria-hidden="true"></span>' +
-        '<span class="material-symbols-outlined icon-filled text-[20px]" aria-hidden="true">' + item.icon + '</span>' +
-        '<span data-design-text-token="label-lg">' + item.label + '</span></a></li>';
+        '<span class="material-symbols-outlined icon-filled text-[22px]" aria-hidden="true">' + item.icon + '</span>' +
+        '<span>' + item.label + '</span></a></li>';
     }
     return '<li><a href="' + item.href + '" class="' + LINK_IDLE + '">' +
-      '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + item.icon + '</span>' +
-      '<span data-design-text-token="label-lg">' + item.label + '</span></a></li>';
+      '<span class="material-symbols-outlined text-[22px]" aria-hidden="true">' + item.icon + '</span>' +
+      '<span>' + item.label + '</span></a></li>';
   }
 
   /** Renders the sidebar into <div id="app-sidebar-slot" data-active="…">. */
@@ -48,41 +50,42 @@
     const active = slot.getAttribute('data-active');
 
     slot.outerHTML =
-      '<div id="sidebar-backdrop" class="fixed inset-0 bg-darker-forest/40 z-30 hidden lg:hidden" aria-hidden="true"></div>' +
-      '<aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-40 w-64 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-gutter-lg overflow-y-auto transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter">' +
+      '<div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden lg:hidden" aria-hidden="true"></div>' +
+      '<aside id="app-sidebar" aria-label="Primary navigation" class="k-card fixed inset-y-0 left-0 z-40 w-[264px] !rounded-none lg:!rounded-[28px] flex flex-col justify-between px-gutter-md py-gutter-xl overflow-y-auto transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-4 lg:m-4 lg:mr-0 lg:h-[calc(100vh-32px)] lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter">' +
         '<div class="flex flex-col gap-gutter-xl">' +
-          '<div class="flex items-start justify-between gap-gutter-sm px-gutter-sm pt-gutter-xs">' +
+          '<div class="flex items-start justify-between gap-gutter-sm px-5">' +
             '<div>' +
-              '<a href="index.html" class="inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">' +
-                '<span data-design-text-token="headline-lg" class="font-display text-headline-lg tracking-wide text-light-primary">KEZA</span>' +
+              '<a href="index.html" class="inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm">' +
+                '<span class="font-brand text-[38px] leading-none tracking-[0.08em] text-gold-gradient font-medium">KEZA</span>' +
               '</a>' +
-              '<p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant mt-1">A clearer relationship with money.</p>' +
+              '<p class="font-body text-[14px] text-light-on-surface-variant mt-2">Wealth, with intention.</p>' +
             '</div>' +
-            '<button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container">' +
+            '<button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-white/[0.06]">' +
               '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>' +
             '</button>' +
           '</div>' +
-          '<nav aria-label="Main menu"><ul class="flex flex-col gap-gutter-xs">' +
+
+          // Profile beneath the branding
+          '<div class="flex flex-col items-center text-center gap-gutter-md pt-gutter-sm">' +
+            '<span class="w-[104px] h-[104px] rounded-full p-[3px] bg-gradient-to-b from-gold-300 via-gold-600 to-gold-800 shadow-gold" aria-hidden="true">' +
+              '<span class="w-full h-full rounded-full bg-gradient-to-b from-ink-700 to-ink-900 flex items-center justify-center font-display text-[38px] font-semibold text-gold-200">' + PROFILE.initials + '</span>' +
+            '</span>' +
+            '<div>' +
+              '<p class="font-body text-[15px] text-light-on-surface-variant">Welcome back,</p>' +
+              '<p class="font-body text-[20px] font-medium text-light-on-surface mt-0.5">' + PROFILE.name + '</p>' +
+            '</div>' +
+          '</div>' +
+
+          '<nav aria-label="Main menu"><ul class="flex flex-col gap-1.5">' +
             NAV.map(function (item) { return navItem(item, active); }).join('') +
           '</ul></nav>' +
         '</div>' +
-        '<div class="flex flex-col gap-gutter-sm">' +
-          '<button id="sample-data-btn" type="button" class="self-start mx-gutter-sm inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">' +
-            '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">dataset</span>' +
-            '<span id="sample-data-label" data-design-text-token="label-md"></span>' +
+
+        '<div class="pt-gutter-lg mt-gutter-lg border-t border-white/[0.06]">' +
+          '<button id="sample-data-btn" type="button" class="w-full flex items-center gap-gutter-md px-5 py-3 rounded-full font-label text-[15px] text-light-on-surface-variant hover:bg-white/[0.04] hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">' +
+            '<span class="material-symbols-outlined text-[22px]" aria-hidden="true">database</span>' +
+            '<span id="sample-data-label"></span>' +
           '</button>' +
-          '<div class="pt-gutter-lg border-t border-light-outline-variant">' +
-            '<div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-DEFAULT">' +
-              '<div class="flex items-center gap-gutter-md min-w-0">' +
-                '<span class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-lg shrink-0" aria-hidden="true">AM</span>' +
-                '<div class="min-w-0">' +
-                  '<p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Alex Mehta</p>' +
-                  '<p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Personal Ledger</p>' +
-                '</div>' +
-              '</div>' +
-              '<span class="material-symbols-outlined text-[18px] text-light-outline shrink-0" aria-hidden="true">unfold_more</span>' +
-            '</div>' +
-          '</div>' +
         '</div>' +
       '</aside>';
 
@@ -151,18 +154,18 @@
     el.id = 'keza-toast';
     el.setAttribute('role', 'status');
     el.setAttribute('aria-live', 'polite');
-    el.className = 'keza-toast fixed bottom-gutter-lg left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-32px)] max-w-md flex items-center justify-between gap-gutter-md px-gutter-md py-3 rounded-DEFAULT bg-darker-forest text-light-on-primary shadow-lg';
+    el.className = 'keza-toast fixed bottom-gutter-lg left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-32px)] max-w-md flex items-center justify-between gap-gutter-md px-gutter-md py-3 rounded-2xl bg-ink-700 border border-gold-400/30 text-light-on-surface shadow-[0_20px_40px_-12px_rgba(0,0,0,0.8)]';
     el.innerHTML =
       '<div class="flex items-center gap-gutter-sm min-w-0">' +
-        '<span class="material-symbols-outlined text-[18px] text-soft-sage shrink-0" aria-hidden="true">check_circle</span>' +
-        '<p data-design-text-token="body-sm" class="font-body text-body-sm toast-text"></p>' +
+        '<span class="material-symbols-outlined icon-filled text-[18px] text-gold-300 shrink-0" aria-hidden="true">check_circle</span>' +
+        '<p class="font-body text-body-sm toast-text"></p>' +
       '</div>';
     el.querySelector('.toast-text').textContent = message;
 
     if (opts.actionLabel && opts.onAction) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'shrink-0 px-3 py-1.5 rounded-sm font-label text-label-lg text-soft-sage hover:bg-deep-forest hover:text-light-on-primary transition-colors duration-state-change';
+      btn.className = 'shrink-0 px-3 py-1.5 rounded-full font-label text-label-lg text-gold-300 hover:bg-gold-400/10 transition-colors duration-state-change';
       btn.textContent = opts.actionLabel;
       btn.addEventListener('click', function () {
         opts.onAction();
@@ -239,6 +242,7 @@
     }
   }
 
+  KEZA.PROFILE = PROFILE;
   KEZA.shell = { renderSidebar, toast, setFlash, showFlash, openModal, categoryOptions, showErrors };
 
   document.addEventListener('DOMContentLoaded', function () {

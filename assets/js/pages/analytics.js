@@ -92,7 +92,7 @@
     const rows = summary.categories;
     $('breakdown-subtitle').textContent = fmt.monthLabel(summary.key, 'name') + ' share and INR totals across ' +
       rows.length + (rows.length === 1 ? ' category' : ' categories');
-    $('breakdown-month').textContent = fmt.monthLabel(summary.key, 'name');
+    $('breakdown-month').textContent = fmt.monthLabel(summary.key, 'name') + ' total';
     $('breakdown-total').textContent = fmt.inr(summary.total);
     KEZA.charts.categoryDoughnut($('breakdown-doughnut'), rows);
 
@@ -100,7 +100,7 @@
       return '<li><a href="transactions.html?month=' + summary.key + '&category=' + r.category.id + '" class="flex flex-col gap-1.5 rounded-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary">' +
         '<div class="flex items-center justify-between gap-gutter-sm">' +
           '<div class="flex items-center gap-gutter-sm min-w-0">' +
-            '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + r.category.color + '" aria-hidden="true"></span>' +
+            '<span class="material-symbols-outlined text-[19px] shrink-0" style="color:' + r.category.color + '" aria-hidden="true">' + r.category.icon + '</span>' +
             '<span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface truncate group-hover:text-light-primary group-hover:underline">' + fmt.escapeHtml(r.category.label) + '</span>' +
           '</div>' +
           '<div class="flex items-center gap-gutter-sm shrink-0 tabular-nums">' +
@@ -108,7 +108,7 @@
             '<span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant w-9 text-right">' + r.share + '%</span>' +
           '</div>' +
         '</div>' +
-        '<div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">' +
+        '<div class="w-full h-1.5 rounded-full bg-white/[0.06] overflow-hidden">' +
           '<div class="h-full rounded-full" style="width:' + r.share + '%; background:' + r.category.color + '"></div>' +
         '</div>' +
       '</a></li>';
@@ -121,10 +121,10 @@
       const top = stats.categoryBreakdown(stats.inMonth(expenses, s.key))[0];
       const used = budget > 0 ? Math.round((s.total / budget) * 100) : 0;
       const isCurrent = s.key === currentKey;
-      return '<li><a href="transactions.html?month=' + s.key + '" class="grid grid-cols-2 md:grid-cols-12 items-center gap-gutter-sm md:gap-gutter-md px-gutter-lg py-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-light-primary">' +
+      return '<li><a href="transactions.html?month=' + s.key + '" class="grid grid-cols-2 md:grid-cols-12 items-center gap-gutter-sm md:gap-gutter-md px-gutter-lg py-gutter-md hover:bg-white/[0.02] transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-light-primary">' +
         '<div class="md:col-span-3 flex items-center gap-gutter-sm">' +
           '<span data-design-text-token="title-md" class="font-title text-title-md ' + (isCurrent ? 'text-light-primary' : 'text-light-on-surface') + '">' + fmt.monthLabel(s.key) + '</span>' +
-          (isCurrent ? '<span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container font-label text-label-sm text-light-primary">So far</span>' : '') +
+          (isCurrent ? '<span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-gold-400/10 border border-gold-400/20 font-label text-label-sm text-gold-300">So far</span>' : '') +
         '</div>' +
         '<span data-design-text-token="title-md" class="col-span-2 order-last md:order-none md:col-span-2 font-body text-body-sm text-light-on-surface-variant tabular-nums">' +
           s.count + (s.count === 1 ? ' entry' : ' entries') +
@@ -134,8 +134,8 @@
           (top ? '<span class="w-2 h-2 rounded-full shrink-0" style="background:' + top.category.color + '" aria-hidden="true"></span><span class="truncate">' + fmt.escapeHtml(top.category.label) + '</span>' : '—') +
         '</span>' +
         '<div class="hidden md:flex md:col-span-2 items-center gap-gutter-sm">' +
-          '<div class="flex-1 h-1.5 rounded-full bg-light-surface-container overflow-hidden">' +
-            '<div class="h-full rounded-full ' + (used > 100 ? 'bg-earth-terracotta' : 'bg-forest-mid') + '" style="width:' + Math.min(used, 100) + '%"></div>' +
+          '<div class="flex-1 h-1.5 rounded-full bg-white/[0.06] overflow-hidden">' +
+            '<div class="h-full rounded-full ' + (used > 100 ? 'bg-earth-terracotta' : 'bg-gradient-to-r from-gold-500 to-gold-300') + '" style="width:' + Math.min(used, 100) + '%"></div>' +
           '</div>' +
           '<span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums w-10 text-right">' + used + '%</span>' +
         '</div>' +

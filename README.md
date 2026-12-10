@@ -2,15 +2,16 @@
 
 KEZA is a premium personal expense tracker that runs entirely in your browser. Record everyday expenses in Indian Rupees (₹), organise them by category, and see where your money goes through monthly summaries and clear, calm charts.
 
-The interface is built from four Google Stitch design exports (Overview, Transactions, Analytics and Add Expense). The original forest-and-sage palette, Crimson Pro / Commissioner typography, spacing and components are kept, and all four screens are connected to one shared data store.
+KEZA has a premium dark interface: deep black and charcoal surfaces, softly lit rounded cards, and champagne and mustard-gold accents on the navigation, charts and progress rings. Headings use Cormorant Garamond, the wordmark uses Cinzel and body text uses Inter. The four screens (Overview, Transactions, Analytics and Add Expense) began as Google Stitch exports and share one sidebar, one design system and one data store.
 
 ## Features
 
 - **Add expenses** with an amount, title, category, date and optional notes, plus inline validation.
 - **Edit and delete** any expense. Every delete can be undone from the confirmation message.
 - **Six categories:** Dining & Groceries, Housing & Utilities, Transport, Shopping, Health & Wellness, and Other.
-- **Search, filter and sort** transactions by title, category, notes or month. The results summary shows a live count and total.
-- **Overview dashboard:** spending this month, budget pacing against a ₹35,000 monthly budget, change from last month, transaction count, average expense, top category, a six-month bar chart, a category doughnut and the latest expenses.
+- **Search, filter and sort** transactions by title, category, notes or month. A summary strip shows the filtered total, the entry count and the largest expense.
+- **Add Expense** has a live budget check that shows how the new expense affects this month's budget and its category.
+- **Overview dashboard:** total spending with a trend sparkline, monthly budget usage (₹35,000 by default), average daily spend, a 6- or 12-month spending chart, a budget progress ring with a daily allowance and on-track guidance, recent transactions with quick delete (and Undo), top categories for this month or last month, and a spending insight.
 - **Analytics:** monthly expenditure, change from the previous month, average daily spend, highest category, a six-month trend line (peak month, lowest month, comparison with the six-month average), a category breakdown, and a monthly summaries table.
 - **Persistent storage:** everything is saved in your browser's LocalStorage, and open tabs stay in sync.
 - **Sample data:** realistic demo data loads on first launch. **Clear sample data** in the sidebar removes it (with Undo) and leaves your own entries untouched.
@@ -61,14 +62,14 @@ KEZA/
 └── assets/
     ├── css/keza.css                # Small global styles (icons, toast, inputs)
     └── js/
-        ├── tailwind.config.js      # Shared design tokens (colours, type, spacing)
+        ├── tailwind.config.js      # Shared dark & gold design tokens (colours, type, spacing)
         ├── format.js               # ₹ formatting, dates, HTML escaping
         ├── categories.js           # The single list of categories, icons, colours
         ├── sample-data.js          # First-launch demo data
         ├── store.js                # LocalStorage data layer (add/edit/delete/undo)
         ├── stats.js                # All calculations (totals, averages, breakdowns)
-        ├── charts.js               # Chart.js charts styled to the KEZA palette
-        ├── shell.js                # Sidebar, mobile menu, toasts, modals
+        ├── charts.js               # Gold Chart.js charts + SVG sparkline / ring / bar helpers
+        ├── shell.js                # Sidebar + profile, mobile menu, toasts, modals
         └── pages/
             ├── overview.js
             ├── transactions.js
@@ -105,6 +106,10 @@ Each expense is stored as:
 - **Average daily spend:** this month's total divided by the days elapsed so far. The previous month's daily pace is its total divided by the number of days in that month.
 - **6-month average:** the mean of the last six monthly totals, including the current month.
 - **Category shares:** rounded with the largest-remainder method so they always add up to 100%.
+
+## Personalising
+
+The name and initials in the sidebar and greeting are set in `PROFILE` at the top of `assets/js/shell.js`. The monthly budget defaults to ₹35,000 (`DEFAULT_SETTINGS` in `assets/js/store.js`).
 
 ## Resetting the app
 

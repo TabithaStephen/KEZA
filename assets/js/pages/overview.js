@@ -1,6 +1,6 @@
 /*
- * Overview screen: this month's totals, budget pacing, supporting stats,
- * six-month bar chart, category doughnut and the latest expenses.
+ * Overview screen: monthly stat cards, spending overview chart, budget
+ * progress ring, recent transactions, top categories and an insight banner.
  * Everything is recalculated from KEZA.store on every change.
  */
 (function () {
@@ -11,153 +11,162 @@
   function $(id) { return document.getElementById(id); }
 
   function greeting(hour) {
-    if (hour < 12) return 'Good morning, Alex.';
-    if (hour < 17) return 'Good afternoon, Alex.';
-    return 'Good evening, Alex.';
+    const name = (KEZA.PROFILE && KEZA.PROFILE.name) || 'there';
+    if (hour < 12) return 'Good morning, ' + name + '.';
+    if (hour < 17) return 'Good afternoon, ' + name + '.';
+    return 'Good evening, ' + name + '.';
   }
 
-  /** Arrow icon + wording for "4 more than Nov" style deltas. */
-  function setDelta(iconEl, textEl, diff, prevLabel, formatter, upWord, downWord) {
-    if (diff === 0) {
-      iconEl.textContent = 'east';
-      textEl.textContent = 'Same as ' + prevLabel;
-      return;
+  /** Daily totals for the last `n` days (oldest first). */
+  function dailyTotals(expenses, today, n) {
+    const out = [];
+    for (let i = n - 1; i >= 0; i--) {
+      const iso = fmt.toISODate(new Date(today.getFullYear(), today.getMonth(), today.getDate() - i));
+      out.push(stats.total(expenses.filter(function (e) { return e.date === iso; })));
     }
-    iconEl.textContent = diff > 0 ? 'north_east' : 'south_east';
-    textEl.textContent = formatter(Math.abs(diff)) + ' ' + (diff > 0 ? upWord : downWord) + ' than ' + prevLabel;
+    return out;
   }
 
-  function renderHero(summary, today) {
-    const budget = KEZA.store.getSettings().monthlyBudget;
-    const monthShort = fmt.monthLabel(summary.key, 'short');
-    const prevName = fmt.monthLabel(summary.prevKey, 'name');
-
-    $('hero-period').textContent = '1 – ' + today.getDate() + ' ' + monthShort + ' ' + today.getFullYear();
-    $('hero-total').textContent = fmt.inr(summary.total);
-
-    const badge = $('hero-badge');
-    if (summary.change === null) {
-      badge.classList.add('hidden');
-      $('hero-compare').textContent = 'No spending recorded in ' + prevName;
-    } else {
-      badge.classList.remove('hidden');
-      $('hero-badge-icon').textContent = summary.change <= 0 ? 'trending_down' : 'trending_up';
-      $('hero-badge-text').textContent = fmt.pct(summary.change) + (summary.change <= 0 ? ' less' : ' more');
-      $('hero-compare').textContent = 'Compared to ' + fmt.inr(summary.prevTotal) + ' in ' + prevName;
-    }
-
-    const used = budget > 0 ? (summary.total / budget) * 100 : 0;
-    const left = budget - summary.total;
-    $('budget-text').textContent = left >= 0
-      ? fmt.inr(left) + ' left of ' + fmt.inr(budget)
-      : fmt.inr(-left) + ' over ' + fmt.inr(budget);
-    const bar = $('budget-bar');
-    bar.style.width = Math.min(used, 100) + '%';
-    bar.classList.toggle('bg-soft-sage', used <= 100);
-    bar.classList.toggle('bg-earth-terracotta', used > 100);
-    $('budget-progress').setAttribute('aria-valuenow', String(Math.round(used)));
-  }
-
-  function renderStats(summary) {
+  function renderStatCards(expenses, summary, today, budget, sixMonths) {
     const prevShort = fmt.monthLabel(summary.prevKey, 'short');
 
-    $('stat-count').textContent = summary.count;
-    setDelta($('stat-count-icon'), $('stat-count-delta'), summary.count - summary.prevCount, prevShort,
-      function (n) { return String(n); }, 'more', 'fewer');
-
-    $('stat-avg').textContent = fmt.inr(Math.round(summary.avgExpense));
-    if (summary.prevCount === 0) {
-      $('stat-avg-icon').textContent = 'east';
-      $('stat-avg-delta').textContent = 'No data for ' + prevShort;
+    // Total spending
+    $('total-spend').textContent = fmt.inr(summary.total);
+    if (summary.change === null) {
+      $('total-change-icon').textContent = 'remove';
+      $('total-change').textContent = 'No data for ' + prevShort;
     } else {
-      setDelta($('stat-avg-icon'), $('stat-avg-delta'), Math.round(summary.avgExpense) - Math.round(summary.prevAvgExpense), prevShort,
-        fmt.inr, 'higher', 'lower');
+      $('total-change-icon').textContent = summary.change <= 0 ? 'arrow_downward' : 'arrow_upward';
+      $('total-change').textContent = fmt.pct(summary.change) + ' vs last month';
     }
+    $('total-spark').innerHTML = KEZA.charts.sparkline(sixMonths.map(function (s) { return s.total; }), 96, 56);
 
-    const top = summary.categories[0];
-    $('stat-top-icon').textContent = top ? top.category.icon : 'category';
-    $('stat-top-name').textContent = top ? top.category.label : 'No spending yet';
-    $('stat-top-amount').textContent = top ? fmt.inr(top.total) + ' spent' : 'Add an expense to see this';
-    $('stat-top-share').textContent = top ? top.share + '% of monthly total' : '—';
+    // Monthly budget
+    const used = budget > 0 ? (summary.total / budget) * 100 : 0;
+    $('budget-amount').textContent = fmt.inr(budget);
+    $('budget-used').textContent = Math.round(used) + '% utilised';
+    $('budget-used').classList.toggle('text-gold-300', used <= 100);
+    $('budget-used').classList.toggle('text-earth-terracotta', used > 100);
+    $('budget-mini-ring').innerHTML = KEZA.charts.miniRing(used, 76);
+
+    // Average daily spend
+    $('daily-avg').textContent = fmt.inr(Math.round(summary.dailyAvg));
+    $('daily-sub').textContent = summary.count + (summary.count === 1 ? ' entry' : ' entries') +
+      ' · ' + fmt.inr(Math.round(summary.avgExpense)) + ' avg';
+    $('daily-bars').innerHTML = KEZA.charts.miniBars(dailyTotals(expenses, today, 7), 64, 56);
   }
 
-  function renderMonthlyChart(expenses, summary) {
-    const keys = stats.lastMonths(6, summary.key);
+  function renderOverviewChart(expenses, summary) {
+    const months = Number($('range-select').value) || 6;
+    const keys = stats.lastMonths(months, summary.key);
     const series = stats.monthlySeries(expenses, keys);
     const values = series.map(function (s) { return s.total; });
-
-    const avg = values.reduce(function (a, b) { return a + b; }, 0) / values.length;
-    $('six-month-avg').textContent = fmt.inr(Math.round(avg));
+    const withSpend = series.filter(function (s) { return s.total > 0; });
+    const avg = withSpend.length ? stats.total(withSpend.map(function (s) { return { amount: s.total }; })) / withSpend.length : 0;
 
     KEZA.charts.monthlyBars($('monthly-bar-chart'),
       keys.map(function (k) { return fmt.monthLabel(k, 'short'); }), values, values.length - 1);
 
-    // Footer: pace vs last month + lowest month with spending.
-    const prevName = fmt.monthLabel(summary.prevKey, 'name');
-    const pace = $('pace-text');
-    if (summary.change === null) {
-      pace.textContent = 'Add a few months of expenses to see how your pace changes.';
-    } else {
-      const lower = summary.change <= 0;
-      pace.innerHTML = 'Spending so far is <span class="' + (lower ? 'text-light-primary' : 'text-earth-terracotta') + ' font-medium">' +
-        fmt.pct(summary.change) + (lower ? ' lower' : ' higher') + '</span> than ' + fmt.escapeHtml(prevName) + '’s total.';
-    }
-
-    const withSpend = series.filter(function (s) { return s.total > 0; });
+    let text = months + '-month average ' + fmt.inr(Math.round(avg));
     if (withSpend.length) {
       const low = withSpend.reduce(function (a, b) { return b.total < a.total ? b : a; });
-      $('lowest-month').textContent = 'Lowest: ' + fmt.inr(low.total) + ' (' + fmt.monthLabel(low.key, 'short') + ')';
-    } else {
-      $('lowest-month').textContent = '';
+      text += ' · Lowest ' + fmt.monthLabel(low.key, 'short') + ' ' + fmt.inr(low.total);
     }
+    $('overview-sub').textContent = text;
   }
 
-  function renderCategories(summary) {
-    const rows = summary.categories;
-    $('category-subtitle').textContent = fmt.monthLabel(summary.key, 'name') + ' breakdown across ' +
-      rows.length + (rows.length === 1 ? ' category' : ' categories');
-    $('doughnut-total').textContent = fmt.inr(summary.total);
+  function renderProgress(summary, budget, today) {
+    const used = budget > 0 ? (summary.total / budget) * 100 : 0;
+    const remaining = budget - summary.total;
+    const daysLeft = stats.daysInMonth(summary.key) - today.getDate() + 1;
+    const allowance = remaining > 0 ? remaining / daysLeft : 0;
+
+    $('progress-sub').textContent = "You've used " + Math.round(used) + '% of your budget';
+    $('ring-spent').textContent = fmt.inr(summary.total);
+    $('ring-of').textContent = 'of ' + fmt.inr(budget);
+    KEZA.charts.progressRing($('progress-ring'), summary.total, budget);
+
+    $('legend-spent').textContent = fmt.inr(summary.total);
+    $('legend-remaining-label').textContent = remaining >= 0 ? 'Remaining' : 'Over budget';
+    $('legend-remaining').textContent = fmt.inr(Math.abs(remaining));
+    $('legend-remaining-dot').classList.toggle('bg-gold-600', remaining >= 0);
+    $('legend-remaining-dot').classList.toggle('bg-earth-terracotta', remaining < 0);
+    $('legend-projected').textContent = fmt.inr(Math.floor(allowance)) + '/day';
+
+    // Simple, honest guidance based on the budget that is left.
+    let icon = 'lightbulb';
+    let tip = "You're on track this month!";
+    if (summary.total === 0) {
+      tip = 'No spending recorded yet this month.';
+    } else if (remaining < 0) {
+      icon = 'warning';
+      tip = "You're " + fmt.inr(-remaining) + ' over budget this month.';
+    } else if (used >= 90) {
+      icon = 'priority_high';
+      tip = 'Almost at your limit: ' + fmt.inr(remaining) + ' left for ' + daysLeft + (daysLeft === 1 ? ' day.' : ' days.');
+    }
+    $('progress-tip-icon').textContent = icon;
+    $('progress-tip-text').textContent = tip;
+  }
+
+  function renderCategories(expenses, currentKey) {
+    const offset = Number($('category-month-select').value) || 0;
+    const key = stats.shiftMonth(currentKey, offset);
+    const items = stats.inMonth(expenses, key);
+    const rows = stats.categoryBreakdown(items);
+
+    $('doughnut-total').textContent = fmt.inr(stats.total(items));
     KEZA.charts.categoryDoughnut($('category-doughnut'), rows);
 
     $('category-legend').innerHTML = rows.length ? rows.map(function (r) {
-      return '<li class="flex items-center justify-between gap-gutter-sm">' +
-        '<div class="flex items-center gap-gutter-sm min-w-0">' +
-          '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + r.category.color + '" aria-hidden="true"></span>' +
-          '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">' + fmt.escapeHtml(r.category.label) + '</span>' +
-        '</div>' +
-        '<span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums shrink-0" title="' + fmt.inr(r.total) + '">' + r.share + '%</span>' +
-      '</li>';
-    }).join('') : '<li class="font-body text-body-sm text-light-on-surface-variant">No spending recorded this month.</li>';
+      return '<li><a href="transactions.html?month=' + key + '&category=' + r.category.id + '" class="flex items-center justify-between gap-gutter-sm rounded-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">' +
+        '<span class="flex items-center gap-2.5 min-w-0">' +
+          '<span class="material-symbols-outlined text-[19px] shrink-0" style="color:' + r.category.color + '" aria-hidden="true">' + r.category.icon + '</span>' +
+          '<span class="font-body text-[15px] text-[#E7E2D9] truncate group-hover:text-gold-200">' + fmt.escapeHtml(r.category.label) + '</span>' +
+        '</span>' +
+        '<span class="font-body text-[15px] text-light-on-surface tabular-nums shrink-0" title="' + fmt.inr(r.total) + '">' + r.share + '%</span>' +
+      '</a></li>';
+    }).join('') : '<li class="font-body text-body-md text-light-on-surface-variant">No spending recorded for ' + fmt.monthLabel(key, 'name') + '.</li>';
+  }
 
-    if (rows.length >= 2) {
-      const two = rows[0].total + rows[1].total;
-      $('top-two').textContent = fmt.inr(two) + ' (' + (rows[0].share + rows[1].share) + '%)';
-    } else if (rows.length === 1) {
-      $('top-two').textContent = fmt.inr(rows[0].total) + ' (100%)';
-    } else {
-      $('top-two').textContent = '—';
+  function renderInsight(summary, sixMonths) {
+    $('insight-spark').innerHTML = KEZA.charts.sparkline(sixMonths.map(function (s) { return s.total; }), 110, 48);
+    if (summary.change === null) {
+      $('insight-icon').textContent = 'insights';
+      $('insight-title').textContent = 'Building your spending history';
+      $('insight-text').textContent = 'Trends appear once you have two months of expenses.';
+      return;
     }
+    const down = summary.change <= 0;
+    $('insight-icon').textContent = down ? 'trending_down' : 'trending_up';
+    $('insight-title').textContent = 'Spending is ' + (down ? 'down' : 'up') + ' by ' + fmt.pct(summary.change);
+    $('insight-text').textContent = down
+      ? "Great job! You're spending less than last month."
+      : "You've spent " + fmt.inr(summary.total - summary.prevTotal) + ' more than last month.';
   }
 
   function renderRecent(expenses) {
-    const recent = expenses.slice(0, 6);
+    const recent = expenses.slice(0, 5);
     const list = $('recent-list');
     const empty = $('recent-empty');
 
     list.innerHTML = recent.map(function (tx) {
       const cat = KEZA.getCategory(tx.category);
-      return '<li><a href="transactions.html?month=' + tx.date.slice(0, 7) + '" class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-light-primary">' +
-        '<div class="flex items-center gap-gutter-md min-w-0">' +
-          '<span class="w-10 h-10 rounded-DEFAULT bg-light-surface-container flex items-center justify-center text-light-primary shrink-0" aria-hidden="true">' +
-            '<span class="material-symbols-outlined text-[20px]">' + cat.icon + '</span>' +
-          '</span>' +
-          '<div class="min-w-0">' +
-            '<p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">' + fmt.escapeHtml(tx.title) + '</p>' +
-            '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + fmt.escapeHtml(cat.label) + ' · ' + fmt.dateLabel(tx.date) + '</p>' +
-          '</div>' +
+      return '<li data-id="' + tx.id + '" class="relative flex items-center gap-gutter-md py-3">' +
+        '<span class="w-11 h-11 rounded-full icon-chip flex items-center justify-center shrink-0" aria-hidden="true">' +
+          '<span class="material-symbols-outlined icon-filled text-[22px]">' + cat.icon + '</span>' +
+        '</span>' +
+        '<div class="min-w-0 flex-1">' +
+          '<p class="font-body text-[15px] font-medium text-light-on-surface truncate">' + fmt.escapeHtml(cat.label) + '</p>' +
+          '<p class="font-body text-body-sm text-light-on-surface-variant truncate">' + fmt.escapeHtml(tx.title) +
+            '<span class="sm:hidden"> · ' + fmt.dateLabel(tx.date) + '</span></p>' +
         '</div>' +
-        '<span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">' + fmt.inr(tx.amount) + '</span>' +
-      '</a></li>';
+        '<span class="hidden sm:block w-28 text-center font-body text-body-sm text-light-on-surface-variant tabular-nums shrink-0">' + fmt.dateLabel(tx.date) + '</span>' +
+        '<span class="sm:w-24 text-right font-body text-[15px] font-medium text-light-on-surface tabular-nums shrink-0">-' + fmt.inr(tx.amount) + '</span>' +
+        '<button type="button" data-menu class="w-8 h-8 rounded-full flex items-center justify-center text-light-outline hover:text-gold-300 hover:bg-white/[0.05] shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" aria-label="Actions for ' + fmt.escapeHtml(tx.title) + '" aria-haspopup="menu" aria-expanded="false">' +
+          '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>' +
+        '</button>' +
+      '</li>';
     }).join('');
 
     const isEmpty = recent.length === 0;
@@ -166,22 +175,80 @@
     empty.classList.toggle('flex', isEmpty);
   }
 
+  // ---------- small actions menu on recent transactions ----------
+
+  function closeMenu() {
+    const open = document.getElementById('row-menu');
+    if (open) {
+      const btn = open.parentElement.querySelector('[data-menu]');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      open.remove();
+    }
+  }
+
+  function openMenu(li) {
+    closeMenu();
+    const tx = KEZA.store.get(li.getAttribute('data-id'));
+    if (!tx) return;
+    const menu = document.createElement('div');
+    menu.id = 'row-menu';
+    menu.setAttribute('role', 'menu');
+    menu.className = 'absolute right-0 top-[calc(100%-6px)] z-20 w-48 py-1.5 rounded-2xl bg-ink-700 border border-white/[0.08] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.8)]';
+    menu.innerHTML =
+      '<a role="menuitem" href="transactions.html?month=' + tx.date.slice(0, 7) + '" class="flex items-center gap-2.5 px-4 py-2.5 font-body text-body-md text-light-on-surface hover:bg-white/[0.05]">' +
+        '<span class="material-symbols-outlined text-[18px] text-gold-300" aria-hidden="true">edit</span>Edit in Transactions</a>' +
+      '<button role="menuitem" type="button" data-delete class="w-full flex items-center gap-2.5 px-4 py-2.5 font-body text-body-md text-light-error hover:bg-white/[0.05]">' +
+        '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>Delete</button>';
+    menu.querySelector('[data-delete]').addEventListener('click', function () {
+      closeMenu();
+      const removed = KEZA.store.remove(tx.id);
+      if (removed) {
+        KEZA.shell.toast('Deleted “' + removed.title + '” (' + fmt.inr(removed.amount) + ').', {
+          actionLabel: 'Undo',
+          onAction: function () { KEZA.store.restore(removed); },
+        });
+      }
+    });
+    li.appendChild(menu);
+    li.querySelector('[data-menu]').setAttribute('aria-expanded', 'true');
+    menu.querySelector('[role=menuitem]').focus();
+  }
+
   function render() {
     const today = new Date();
     const expenses = KEZA.store.getAll();
-    const summary = stats.monthSummary(expenses, stats.monthKey(today), today);
+    const key = stats.monthKey(today);
+    const summary = stats.monthSummary(expenses, key, today);
+    const budget = KEZA.store.getSettings().monthlyBudget;
+    const sixMonths = stats.monthlySeries(expenses, stats.lastMonths(6, key));
 
-    $('today-label').textContent = fmt.longDate(today);
+    $('month-eyebrow').textContent = fmt.monthLabel(key);
     $('greeting').textContent = greeting(today.getHours());
 
-    renderHero(summary, today);
-    renderStats(summary);
-    renderMonthlyChart(expenses, summary);
-    renderCategories(summary);
+    renderStatCards(expenses, summary, today, budget, sixMonths);
+    renderOverviewChart(expenses, summary);
+    renderProgress(summary, budget, today);
+    renderCategories(expenses, key);
+    renderInsight(summary, sixMonths);
     renderRecent(expenses);
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    $('range-select').addEventListener('change', render);
+    $('category-month-select').addEventListener('change', render);
+
+    $('recent-list').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-menu]');
+      if (!btn) return;
+      e.stopPropagation();
+      if (btn.getAttribute('aria-expanded') === 'true') closeMenu();
+      else openMenu(btn.closest('li'));
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#row-menu')) closeMenu();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+
     KEZA.store.subscribe(render);
     render();
   });

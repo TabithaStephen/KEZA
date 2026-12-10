@@ -13,9 +13,9 @@
     analytics: { href: 'analytics.html', label: 'Analytics' },
   };
 
-  const PILL_BASE = 'category-pill flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT border transition-colors duration-state-change ease-state-change peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-light-primary';
-  const PILL_ACTIVE = ['border-light-primary', 'bg-light-surface-container', 'text-light-primary'];
-  const PILL_IDLE = ['border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'hover:bg-light-surface-container-low'];
+  const PILL_BASE = 'category-pill flex items-center gap-2.5 px-4 py-3 rounded-full border transition-colors duration-state-change ease-state-change peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold-300';
+  const PILL_ACTIVE = ['border-gold-300', 'bg-gold-400/15', 'text-gold-200', 'shadow-gold'];
+  const PILL_IDLE = ['border-white/[0.08]', 'bg-ink-900', 'text-light-on-surface-variant', 'hover:border-gold-400/40', 'hover:text-light-on-surface'];
 
   function returnTarget() {
     const from = new URLSearchParams(window.location.search).get('from');
@@ -27,8 +27,8 @@
       return '<label class="category-option cursor-pointer">' +
         '<input type="radio" name="category" value="' + cat.id + '" class="sr-only peer"' + (i === 0 ? ' checked' : '') + '>' +
         '<span class="' + PILL_BASE + '">' +
-          '<span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">' + cat.icon + '</span>' +
-          '<span data-design-text-token="label-md" class="font-label text-label-md">' + fmt.escapeHtml(cat.short) + '</span>' +
+          '<span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">' + cat.icon + '</span>' +
+          '<span class="font-label text-label-lg">' + fmt.escapeHtml(cat.short) + '</span>' +
         '</span></label>';
     }).join('');
   }
@@ -39,6 +39,39 @@
       pill.classList.remove.apply(pill.classList, radio.checked ? PILL_IDLE : PILL_ACTIVE);
       pill.classList.add.apply(pill.classList, radio.checked ? PILL_ACTIVE : PILL_IDLE);
     });
+  }
+
+  /** Live "Budget check" panel: how this expense affects its month. */
+  function updatePanel(form) {
+    const data = new FormData(form);
+    const amount = Math.max(0, Number(data.get('amount')) || 0);
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(data.get('date')) ? data.get('date') : fmt.todayISO();
+    const key = date.slice(0, 7);
+    const all = KEZA.store.getAll();
+    const monthItems = KEZA.stats.inMonth(all, key);
+    const spent = KEZA.stats.total(monthItems);
+    const budget = KEZA.store.getSettings().monthlyBudget;
+    const after = spent + amount;
+    const left = budget - after;
+    const pct = budget > 0 ? (after / budget) * 100 : 0;
+
+    document.getElementById('panel-month').textContent = fmt.monthLabel(key) + ' budget';
+    document.getElementById('panel-ring').innerHTML = KEZA.charts.miniRing(pct, 92);
+    const leftEl = document.getElementById('panel-left');
+    leftEl.textContent = left >= 0 ? fmt.inr(left) : '-' + fmt.inr(-left);
+    leftEl.classList.toggle('text-gold-200', left >= 0);
+    leftEl.classList.toggle('text-earth-terracotta', left < 0);
+    document.getElementById('panel-used').textContent = Math.round(pct) + '% of budget used' + (left < 0 ? ' · over budget' : '');
+    document.getElementById('panel-spent').textContent = fmt.inr(spent);
+    document.getElementById('panel-this').textContent = fmt.inr(amount);
+    document.getElementById('panel-budget').textContent = fmt.inr(budget);
+
+    const cat = KEZA.getCategory(data.get('category'));
+    const catItems = monthItems.filter(function (e) { return e.category === cat.id; });
+    document.getElementById('panel-cat-title').textContent = cat.label + ' in ' + fmt.monthLabel(key, 'name');
+    document.getElementById('panel-cat-text').textContent = catItems.length
+      ? fmt.inr(KEZA.stats.total(catItems)) + ' across ' + catItems.length + (catItems.length === 1 ? ' entry' : ' entries') + ' so far.' + (amount > 0 ? ' This would make it ' + fmt.inr(KEZA.stats.total(catItems) + amount) + '.' : '')
+      : 'No ' + cat.label.toLowerCase() + ' expenses recorded this month yet.';
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -59,6 +92,10 @@
     grid.addEventListener('change', function () { syncPills(grid); });
 
     const form = document.getElementById('add-expense-form');
+    updatePanel(form);
+    form.addEventListener('input', function () { updatePanel(form); });
+    form.addEventListener('change', function () { updatePanel(form); });
+    KEZA.store.subscribe(function () { updatePanel(form); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       const data = new FormData(form);

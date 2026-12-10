@@ -55,32 +55,32 @@
     const cat = KEZA.getCategory(tx.category);
     const title = fmt.escapeHtml(tx.title);
     const notes = tx.notes ? fmt.escapeHtml(tx.notes) : '';
-    return '<li data-id="' + tx.id + '" class="grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-sm md:gap-gutter-md px-gutter-lg py-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">' +
+    return '<li data-id="' + tx.id + '" class="grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-sm md:gap-gutter-md px-gutter-lg py-3.5 hover:bg-white/[0.02] transition-colors duration-state-change ease-state-change">' +
       '<div class="md:col-span-5 flex items-center gap-gutter-md min-w-0">' +
-        '<span class="w-10 h-10 rounded-DEFAULT bg-light-surface-container flex items-center justify-center text-light-primary shrink-0" aria-hidden="true">' +
-          '<span class="material-symbols-outlined text-[20px]">' + cat.icon + '</span>' +
+        '<span class="w-11 h-11 rounded-full icon-chip flex items-center justify-center shrink-0" aria-hidden="true">' +
+          '<span class="material-symbols-outlined icon-filled text-[21px]">' + cat.icon + '</span>' +
         '</span>' +
         '<div class="min-w-0">' +
-          '<p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">' + title + '</p>' +
-          '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant md:hidden">' + fmt.escapeHtml(cat.label) + ' · ' + fmt.dateLabel(tx.date) + '</p>' +
-          (notes ? '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant/80 truncate" title="' + notes + '">' + notes + '</p>' : '') +
+          '<p class="font-body text-[15px] font-medium text-light-on-surface truncate">' + title + '</p>' +
+          '<p class="font-body text-body-sm text-light-on-surface-variant md:hidden">' + fmt.escapeHtml(cat.label) + ' · ' + fmt.dateLabel(tx.date) + '</p>' +
+          (notes ? '<p class="font-body text-body-sm text-light-outline truncate" title="' + notes + '">' + notes + '</p>' : '') +
         '</div>' +
       '</div>' +
       '<div class="hidden md:block md:col-span-3">' +
-        '<span data-design-text-token="body-sm" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">' +
+        '<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.07] font-body text-body-sm text-[#CFC9BE]">' +
           '<span class="w-2 h-2 rounded-full shrink-0" style="background:' + cat.color + '" aria-hidden="true"></span>' + fmt.escapeHtml(cat.label) +
         '</span>' +
       '</div>' +
       '<div class="hidden md:block md:col-span-2">' +
-        '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">' + fmt.dateLabel(tx.date) + '</span>' +
+        '<span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">' + fmt.dateLabel(tx.date) + '</span>' +
       '</div>' +
       '<div class="md:col-span-2 flex items-center justify-between md:justify-end gap-gutter-sm">' +
-        '<span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">' + fmt.inr(tx.amount) + '</span>' +
-        '<div class="flex items-center gap-1 shrink-0">' +
-          '<button type="button" data-action="edit" class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary transition-colors duration-state-change" aria-label="Edit ' + title + '">' +
+        '<span class="font-body text-[15px] font-medium text-light-on-surface tabular-nums">-' + fmt.inr(tx.amount) + '</span>' +
+        '<div class="flex items-center gap-0.5 shrink-0">' +
+          '<button type="button" data-action="edit" class="w-8 h-8 rounded-full flex items-center justify-center text-light-outline hover:bg-gold-400/10 hover:text-gold-300 transition-colors duration-state-change" aria-label="Edit ' + title + '">' +
             '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>' +
           '</button>' +
-          '<button type="button" data-action="delete" class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-light-on-surface-variant hover:bg-light-error-container hover:text-light-error transition-colors duration-state-change" aria-label="Delete ' + title + '">' +
+          '<button type="button" data-action="delete" class="w-8 h-8 rounded-full flex items-center justify-center text-light-outline hover:bg-light-error-container hover:text-light-error transition-colors duration-state-change" aria-label="Delete ' + title + '">' +
             '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>' +
           '</button>' +
         '</div>' +
@@ -99,6 +99,14 @@
 
     const sum = KEZA.stats.total(list);
     els.summary.textContent = 'Showing ' + list.length + (list.length === 1 ? ' transaction' : ' transactions') + ' · Total ' + fmt.inr(sum);
+
+    // Summary strip for whatever is currently filtered.
+    document.getElementById('f-total').textContent = fmt.inr(sum);
+    document.getElementById('f-count').textContent = list.length;
+    const largest = list.reduce(function (m, tx) { return !m || tx.amount > m.amount ? tx : m; }, null);
+    const maxEl = document.getElementById('f-max');
+    maxEl.textContent = largest ? fmt.inr(largest.amount) : '—';
+    maxEl.title = largest ? largest.title : '';
 
     els.list.innerHTML = list.map(rowHtml).join('');
     const isEmpty = list.length === 0;

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KEZA — Add Expense</title>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="assets/js/tailwind.config.js"></script>
@@ -12,108 +12,137 @@
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
 
-  <div class="min-h-screen flex flex-col">
+  <div class="min-h-screen flex flex-col lg:flex-row">
 
-    <!-- Top Contextual Bar -->
-    <header class="px-gutter-md py-gutter-md md:px-gutter-xl md:py-gutter-lg flex items-center justify-between gap-gutter-md border-b border-light-outline-variant bg-light-surface-container-lowest">
-      <div class="flex items-center gap-gutter-lg sm:w-48">
-        <a href="index.html" data-return-link class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
-          <span data-design-text-token="label-lg"><span class="hidden sm:inline">Back to </span><span id="return-label">Overview</span></span>
-        </a>
-      </div>
+    <!-- Sidebar (rendered by shell.js; no item active on this screen) -->
+    <div id="app-sidebar-slot" data-active=""></div>
 
-      <a href="index.html" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-        <span data-design-text-token="headline-lg" class="font-display text-headline-lg tracking-wide text-light-primary">KEZA</span>
-      </a>
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 px-gutter-md py-gutter-lg md:px-gutter-xl md:py-gutter-xl lg:pl-10">
+      <div class="max-w-[1240px] mx-auto flex flex-col gap-gutter-lg">
 
-      <div class="w-10 sm:w-48" aria-hidden="true"></div>
-    </header>
-
-    <!-- Centered Form Container -->
-    <main class="flex-1 flex items-center justify-center px-gutter-md py-gutter-xl md:px-gutter-xl">
-      <div class="w-full max-w-[560px]">
-
-        <section aria-labelledby="add-expense-heading" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-xl">
-          <header class="flex items-start justify-between gap-gutter-md">
+        <!-- Page Header -->
+        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden mt-1 inline-flex items-center justify-center w-11 h-11 rounded-full btn-ghost shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
             <div>
-              <h1 id="add-expense-heading" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
-                Add expense
-              </h1>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">
-                Record a new entry in your <span id="ledger-month">monthly</span> ledger.
-              </p>
+              <p class="eyebrow">New entry</p>
+              <h1 id="add-expense-heading" class="font-display text-[40px] leading-[44px] md:text-[58px] md:leading-[62px] font-semibold text-light-on-surface mt-2">Add expense</h1>
+              <p class="font-body text-[16px] md:text-[18px] text-light-on-surface-variant mt-1">Record a new entry in your <span id="ledger-month">monthly</span> ledger.</p>
             </div>
-            <a href="index.html" data-return-link aria-label="Close and go back" class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
-            </a>
-          </header>
+          </div>
+          <a href="index.html" data-return-link class="btn-ghost self-start inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded-full font-label text-[15px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            <span>Back to <span id="return-label">Overview</span></span>
+          </a>
+        </header>
 
-          <form id="add-expense-form" class="flex flex-col gap-gutter-lg" novalidate>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
 
-            <!-- Amount in INR -->
-            <div class="flex flex-col gap-gutter-xs">
-              <label for="expense-amount" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Amount in INR</label>
-              <div class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low focus-within:border-light-primary focus-within:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
-                <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-primary select-none">₹</span>
-                <input id="expense-amount" name="amount" type="number" inputmode="decimal" min="1" step="0.01" required placeholder="0" autofocus class="w-full border-0 bg-transparent p-0 font-display text-display-md-mobile md:text-display-md text-light-on-surface tabular-nums placeholder:text-light-outline focus:ring-0">
+          <!-- Form card -->
+          <section aria-labelledby="add-expense-heading" class="lg:col-span-7 k-card p-gutter-lg md:p-gutter-xl">
+            <form id="add-expense-form" class="flex flex-col gap-gutter-lg" novalidate>
+
+              <!-- Amount in INR -->
+              <div class="flex flex-col gap-gutter-sm">
+                <label for="expense-amount" class="font-label text-label-lg text-[#CFC9BE]">Amount in INR</label>
+                <div class="flex items-center gap-3 px-gutter-lg py-4 rounded-2xl bg-ink-900 border border-gold-400/20 focus-within:border-gold-300 focus-within:shadow-[0_0_0_3px_rgba(212,160,74,0.18)] transition-all duration-state-change">
+                  <span class="font-display text-[40px] leading-none text-gold-300 select-none">₹</span>
+                  <input id="expense-amount" name="amount" type="number" inputmode="decimal" min="1" step="0.01" required placeholder="0" autofocus class="w-full border-0 bg-transparent p-0 font-body text-[36px] md:text-[42px] font-medium text-light-on-surface tabular-nums placeholder:text-light-outline focus:ring-0 focus:outline-none">
+                </div>
+                <p data-error-for="amount" class="hidden font-body text-body-sm text-light-error"></p>
               </div>
-              <p data-error-for="amount" class="hidden font-body text-body-sm text-light-error"></p>
-            </div>
 
-            <!-- Expense Title -->
-            <div class="flex flex-col gap-gutter-xs">
-              <label for="expense-title" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Expense title</label>
-              <input id="expense-title" name="title" type="text" required maxlength="80" autocomplete="off" placeholder="e.g., Blue Tokai Coffee Roasters" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-light-primary transition-colors duration-state-change ease-state-change">
-              <p data-error-for="title" class="hidden font-body text-body-sm text-light-error"></p>
-            </div>
-
-            <!-- Category Selector with Icons (rendered from categories.js) -->
-            <fieldset class="flex flex-col gap-gutter-sm">
-              <legend data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface mb-gutter-sm">Category</legend>
-              <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm"></div>
-              <p data-error-for="category" class="hidden font-body text-body-sm text-light-error"></p>
-            </fieldset>
-
-            <!-- Date Picker -->
-            <div class="flex flex-col gap-gutter-xs">
-              <label for="expense-date" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Date</label>
-              <input id="expense-date" name="date" type="date" required class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary transition-colors duration-state-change ease-state-change">
-              <p data-error-for="date" class="hidden font-body text-body-sm text-light-error"></p>
-            </div>
-
-            <!-- Optional Notes -->
-            <div class="flex flex-col gap-gutter-xs">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <label for="expense-notes" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Notes</label>
-                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Optional</span>
+              <!-- Expense Title -->
+              <div class="flex flex-col gap-gutter-sm">
+                <label for="expense-title" class="font-label text-label-lg text-[#CFC9BE]">Expense title</label>
+                <input id="expense-title" name="title" type="text" required maxlength="80" autocomplete="off" placeholder="e.g., Blue Tokai Coffee Roasters" class="k-input w-full px-gutter-md py-3 font-body text-body-lg">
+                <p data-error-for="title" class="hidden font-body text-body-sm text-light-error"></p>
               </div>
-              <textarea id="expense-notes" name="notes" rows="3" maxlength="240" placeholder="Add a short note, merchant detail, or payment method..." class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-light-primary transition-colors duration-state-change ease-state-change resize-none"></textarea>
-              <p data-error-for="notes" class="hidden font-body text-body-sm text-light-error"></p>
-            </div>
 
-            <!-- Action Buttons -->
-            <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-gutter-sm">
-              <a href="index.html" data-return-link class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-                <span data-design-text-token="label-lg">Cancel</span>
-              </a>
-              <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-darker-forest active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-                <span data-design-text-token="label-lg">Save Expense</span>
-              </button>
-            </footer>
+              <!-- Category Selector (rendered from categories.js) -->
+              <fieldset class="flex flex-col gap-gutter-sm">
+                <legend class="font-label text-label-lg text-[#CFC9BE] mb-gutter-sm">Category</legend>
+                <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm"></div>
+                <p data-error-for="category" class="hidden font-body text-body-sm text-light-error"></p>
+              </fieldset>
 
-          </form>
-        </section>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <!-- Date Picker -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <label for="expense-date" class="font-label text-label-lg text-[#CFC9BE]">Date</label>
+                  <input id="expense-date" name="date" type="date" required class="k-input w-full px-gutter-md py-3 font-body text-body-lg tabular-nums">
+                  <p data-error-for="date" class="hidden font-body text-body-sm text-light-error"></p>
+                </div>
+
+                <!-- Optional Notes -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <label for="expense-notes" class="font-label text-label-lg text-[#CFC9BE]">Notes</label>
+                    <span class="font-label text-label-md text-light-outline">Optional</span>
+                  </div>
+                  <input id="expense-notes" name="notes" type="text" maxlength="240" placeholder="Merchant detail or payment method" class="k-input w-full px-gutter-md py-3 font-body text-body-lg">
+                  <p data-error-for="notes" class="hidden font-body text-body-sm text-light-error"></p>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <footer class="pt-gutter-lg border-t border-white/[0.06] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-gutter-sm">
+                <a href="index.html" data-return-link class="btn-ghost inline-flex items-center justify-center px-gutter-lg py-3 rounded-full font-label text-[15px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">Cancel</a>
+                <button type="submit" class="btn-gold inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-full font-label text-[15px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-200">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                  <span>Save Expense</span>
+                </button>
+              </footer>
+            </form>
+          </section>
+
+          <!-- Live budget panel -->
+          <aside aria-label="Budget impact" class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <section class="k-card k-card-glow p-gutter-lg flex flex-col gap-gutter-lg">
+              <header class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[26px] text-gold-300" aria-hidden="true">savings</span>
+                <div>
+                  <h2 class="font-body text-title-lg text-light-on-surface">Budget check</h2>
+                  <p id="panel-month" class="font-body text-body-sm text-light-on-surface-variant"></p>
+                </div>
+              </header>
+
+              <div class="flex items-center gap-gutter-lg">
+                <div id="panel-ring" class="shrink-0"></div>
+                <div class="min-w-0">
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Left after this expense</p>
+                  <p id="panel-left" class="font-body text-stat-md text-gold-200 tabular-nums">₹0</p>
+                  <p id="panel-used" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"></p>
+                </div>
+              </div>
+
+              <ul class="flex flex-col gap-3 pt-gutter-md border-t border-white/[0.06]">
+                <li class="flex items-center justify-between font-body text-body-md"><span class="text-light-on-surface-variant">Spent so far</span><span id="panel-spent" class="text-light-on-surface tabular-nums"></span></li>
+                <li class="flex items-center justify-between font-body text-body-md"><span class="text-light-on-surface-variant">This expense</span><span id="panel-this" class="text-gold-300 tabular-nums">₹0</span></li>
+                <li class="flex items-center justify-between font-body text-body-md"><span class="text-light-on-surface-variant">Monthly budget</span><span id="panel-budget" class="text-light-on-surface tabular-nums"></span></li>
+              </ul>
+            </section>
+
+            <section class="k-card p-gutter-lg flex flex-col gap-gutter-sm">
+              <h2 id="panel-cat-title" class="font-body text-title-md text-light-on-surface"></h2>
+              <p id="panel-cat-text" class="font-body text-body-sm text-light-on-surface-variant"></p>
+            </section>
+          </aside>
+        </div>
 
       </div>
     </main>
-
   </div>
 
   <script src="assets/js/format.js"></script>
   <script src="assets/js/categories.js"></script>
   <script src="assets/js/sample-data.js"></script>
   <script src="assets/js/store.js"></script>
+  <script src="assets/js/stats.js"></script>
+  <script src="assets/js/charts.js"></script>
   <script src="assets/js/shell.js"></script>
   <script src="assets/js/pages/add-expense.js"></script>
 </body>

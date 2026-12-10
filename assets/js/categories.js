@@ -2,18 +2,18 @@
  * categories.js — the single list of expense categories.
  * Form pills, filters, legends and charts all read from here, so a
  * category's label, icon and colour are identical on every screen.
- * Colours come from the Stitch doughnut chart; "Other" uses neutral grey.
+ * Colours are shades of the KEZA gold palette; "Other" uses neutral grey.
  */
 (function () {
   const KEZA = (window.KEZA = window.KEZA || {});
 
   const CATEGORIES = [
-    { id: 'dining',    label: 'Dining & Groceries',  short: 'Dining',    icon: 'restaurant',     color: '#193D32' },
-    { id: 'housing',   label: 'Housing & Utilities', short: 'Utilities', icon: 'bolt',           color: '#5A7E71' },
-    { id: 'transport', label: 'Transport',           short: 'Transport', icon: 'directions_car', color: '#B7C7B2' },
-    { id: 'shopping',  label: 'Shopping',            short: 'Shopping',  icon: 'shopping_bag',   color: '#7E544D' },
-    { id: 'health',    label: 'Health & Wellness',   short: 'Wellness',  icon: 'fitness_center', color: '#DEE4DB' },
-    { id: 'other',     label: 'Other',               short: 'Other',     icon: 'receipt_long',   color: '#858B83' },
+    { id: 'dining',    label: 'Dining & Groceries',  short: 'Dining',    icon: 'restaurant',     color: '#E2B65F' },
+    { id: 'housing',   label: 'Housing & Utilities', short: 'Utilities', icon: 'bolt',           color: '#B8862F' },
+    { id: 'transport', label: 'Transport',           short: 'Transport', icon: 'directions_car', color: '#F3E0B5' },
+    { id: 'shopping',  label: 'Shopping',            short: 'Shopping',  icon: 'shopping_bag',   color: '#8E6824' },
+    { id: 'health',    label: 'Health & Wellness',   short: 'Wellness',  icon: 'fitness_center', color: '#5C4419' },
+    { id: 'other',     label: 'Other',               short: 'Other',     icon: 'receipt_long',   color: '#6F6B64' },
   ];
 
   const byId = {};
