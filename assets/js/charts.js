@@ -23,6 +23,20 @@
   };
   const FONT = 'Inter, sans-serif';
 
+  /** Y-axis labels: ₹0, ₹500, ₹10k, ₹1.5L — never awkward decimals. */
+  function axisInr(v) {
+    if (v === 0) return '₹0';
+    if (Math.abs(v) >= 100000) return '₹' + Number((v / 100000).toFixed(1)) + 'L';
+    if (Math.abs(v) >= 1000) return '₹' + Number((v / 1000).toFixed(1)) + 'k';
+    return '₹' + Math.round(v);
+  }
+
+  /** A friendly upper bound so empty or tiny datasets still get a sensible axis. */
+  function niceMax(values) {
+    const max = Math.max.apply(null, values.concat([0]));
+    return max > 0 ? undefined : 10000;
+  }
+
   function available() {
     return typeof window.Chart !== 'undefined';
   }
@@ -101,6 +115,7 @@
     id: 'kezaActiveGlow',
     beforeDatasetsDraw: function (chart, _args, opts) {
       if (!opts || opts.index === undefined || opts.index < 0) return;
+      if (!chart.data.datasets[0].data[opts.index]) return; // no glow on an empty month
       const bar = chart.getDatasetMeta(0).data[opts.index];
       if (!bar) return;
       const area = chart.chartArea;
@@ -136,7 +151,7 @@
           },
           borderRadius: { topLeft: 6, topRight: 6 },
           borderSkipped: 'bottom',
-          maxBarThickness: 60,
+          maxBarThickness: 48,
           categoryPercentage: 0.62,
           barPercentage: 0.95,
         }],
@@ -144,7 +159,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { top: 22 } },
+        layout: { padding: { top: 20 } },
         plugins: {
           legend: { display: false },
           tooltip: Object.assign({}, tooltipStyle, {
@@ -161,21 +176,25 @@
             grid: { display: false },
             border: { color: 'rgba(255,255,255,0.12)' },
             ticks: {
-              padding: 8,
-              font: { family: FONT, size: 13, weight: '500' },
+              padding: 6,
+              autoSkip: true,
+              maxRotation: 0,
+              font: { family: FONT, size: 12, weight: '500' },
               color: function (c) { return c.index === activeIndex ? COLORS.textStrong : COLORS.text; },
             },
           },
           y: {
             beginAtZero: true,
             grace: '10%',
+            suggestedMax: niceMax(values),
             border: { display: false },
             grid: { color: COLORS.grid, drawTicks: false },
             ticks: {
-              padding: 10,
+              padding: 8,
               maxTicksLimit: 5,
-              font: { family: FONT, size: 12 },
-              callback: function (v) { return v >= 100000 ? (v / 100000) + 'L' : (v / 1000) + 'k'; },
+              precision: 0,
+              font: { family: FONT, size: 11 },
+              callback: axisInr,
             },
           },
         },
@@ -190,7 +209,7 @@
     const min = nonZero.length ? Math.min.apply(null, nonZero) : 0;
     const max = Math.max.apply(null, values.concat([0]));
     const step = 5000;
-    const suggestedMin = Math.max(0, Math.floor((min * 0.85) / step) * step);
+    const suggestedMin = max > 0 ? Math.max(0, Math.floor((min * 0.85) / step) * step) : 0;
 
     return draw(canvas, {
       type: 'line',
@@ -234,21 +253,23 @@
             grid: { display: false },
             border: { color: 'rgba(255,255,255,0.12)' },
             ticks: {
-              padding: 8,
+              padding: 6,
+              maxRotation: 0,
               font: function (c) { return { family: FONT, size: 12, weight: c.index === last ? '600' : '400' }; },
               color: function (c) { return c.index === last ? COLORS.textStrong : COLORS.text; },
             },
           },
           y: {
             suggestedMin: suggestedMin,
-            suggestedMax: max * 1.06,
+            suggestedMax: max > 0 ? max * 1.06 : 10000,
             border: { display: false },
             grid: { color: COLORS.grid, drawTicks: false },
             ticks: {
-              padding: 10,
+              padding: 8,
               maxTicksLimit: 5,
+              precision: 0,
               font: { family: FONT, size: 11 },
-              callback: function (v) { return fmt.inrShort(v); },
+              callback: axisInr,
             },
           },
         },
@@ -322,7 +343,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        cutout: '80%',
+        cutout: '82%',
         layout: { padding: 4 },
         plugins: {
           legend: { display: false },

@@ -19,124 +19,124 @@
     <div id="app-sidebar-slot" data-active="overview"></div>
 
     <!-- Main Content Area -->
-    <main class="flex-1 min-w-0 px-gutter-md py-gutter-lg md:px-gutter-xl md:py-gutter-xl lg:pl-10">
-      <div class="max-w-[1240px] mx-auto flex flex-col gap-gutter-lg">
+    <main class="flex-1 min-w-0 px-4 py-5 md:px-6 md:py-6 lg:px-7">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-5">
 
         <!-- Header -->
-        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
-          <div class="flex items-start gap-gutter-md">
-            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden mt-1 inline-flex items-center justify-center w-11 h-11 rounded-full btn-ghost shrink-0">
+        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="flex items-start gap-3 min-w-0">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden mt-1 inline-flex items-center justify-center w-10 h-10 rounded-full btn-ghost shrink-0">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
             </button>
-            <div>
+            <div class="min-w-0">
               <p id="month-eyebrow" class="eyebrow tabular-nums"></p>
-              <h1 id="greeting" class="font-display text-[40px] leading-[44px] md:text-[58px] md:leading-[62px] font-semibold text-light-on-surface mt-2 text-balance">Hello, Tabitha.</h1>
-              <p class="font-body text-[16px] md:text-[18px] text-light-on-surface-variant mt-1">Here's your financial overview for this month.</p>
+              <h1 id="greeting" class="font-display text-[32px] leading-[36px] md:text-[44px] md:leading-[48px] font-semibold text-light-on-surface mt-1.5 text-balance">Hello, Tabitha.</h1>
+              <p class="font-body text-[14px] md:text-[15px] text-light-on-surface-variant mt-1">Here's your financial overview for this month.</p>
             </div>
           </div>
 
-          <a href="add-expense.html?from=overview" class="btn-gold self-start inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-full font-label text-[16px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-200">
-            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+          <a href="add-expense.html?from=overview" class="btn-gold self-start shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-label text-[14px] font-semibold whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-200">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
             <span>Add Expense</span>
           </a>
         </header>
 
         <!-- Stat cards -->
-        <section aria-label="Monthly summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <section aria-label="Monthly summary" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
           <!-- Total spending -->
-          <article class="k-card p-gutter-lg flex items-end justify-between gap-gutter-md min-h-[136px]">
+          <article class="k-card cq p-5 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-[24px] text-gold-300" aria-hidden="true">database</span>
-                <h2 class="font-body text-[16px] text-[#CFC9BE]">Total Spending</h2>
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[20px] text-gold-300 shrink-0" aria-hidden="true">database</span>
+                <h2 class="font-body text-[14px] text-[#CFC9BE] truncate">Total Spending</h2>
               </div>
-              <p id="total-spend" class="font-body text-stat-lg text-light-on-surface tabular-nums mt-3">₹0</p>
-              <p class="flex items-center gap-1 mt-1 font-body text-[15px] text-gold-300 tabular-nums">
-                <span id="total-change-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+              <p id="total-spend" class="font-body text-stat-lg text-light-on-surface tabular-nums mt-2 whitespace-nowrap">₹0</p>
+              <p class="flex items-center gap-1 mt-0.5 font-body text-[13px] text-gold-300 tabular-nums whitespace-nowrap">
+                <span id="total-change-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_downward</span>
                 <span id="total-change"></span>
               </p>
             </div>
-            <div id="total-spark" class="shrink-0 self-center"></div>
+            <div id="total-spark" class="cq-visual shrink-0"></div>
           </article>
 
           <!-- Monthly budget -->
-          <article class="k-card p-gutter-lg flex items-end justify-between gap-gutter-md min-h-[136px]">
+          <article class="k-card cq p-5 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-[24px] text-gold-300" aria-hidden="true">credit_card</span>
-                <h2 class="font-body text-[16px] text-[#CFC9BE]">Monthly Budget</h2>
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[20px] text-gold-300 shrink-0" aria-hidden="true">credit_card</span>
+                <h2 class="font-body text-[14px] text-[#CFC9BE] truncate">Monthly Budget</h2>
               </div>
-              <p id="budget-amount" class="font-body text-stat-lg text-light-on-surface tabular-nums mt-3">₹0</p>
-              <p id="budget-used" class="mt-1 font-body text-[15px] text-gold-300 tabular-nums"></p>
+              <p id="budget-amount" class="font-body text-stat-lg text-light-on-surface tabular-nums mt-2 whitespace-nowrap">₹0</p>
+              <p id="budget-used" class="mt-0.5 font-body text-[13px] text-gold-300 tabular-nums whitespace-nowrap"></p>
             </div>
-            <div id="budget-mini-ring" class="shrink-0 self-center"></div>
+            <div id="budget-mini-ring" class="cq-visual shrink-0"></div>
           </article>
 
           <!-- Average daily spend -->
-          <article class="k-card p-gutter-lg flex items-end justify-between gap-gutter-md min-h-[136px]">
+          <article class="k-card cq p-5 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-[24px] text-gold-300" aria-hidden="true">calendar_month</span>
-                <h2 class="font-body text-[16px] text-[#CFC9BE]">Avg Daily Spend</h2>
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[20px] text-gold-300 shrink-0" aria-hidden="true">calendar_month</span>
+                <h2 class="font-body text-[14px] text-[#CFC9BE] truncate">Avg Daily Spend</h2>
               </div>
-              <p id="daily-avg" class="font-body text-stat-lg text-light-on-surface tabular-nums mt-3">₹0</p>
-              <p id="daily-sub" class="mt-1 font-body text-[14px] text-light-on-surface-variant tabular-nums"></p>
+              <p id="daily-avg" class="font-body text-stat-lg text-light-on-surface tabular-nums mt-2 whitespace-nowrap">₹0</p>
+              <p id="daily-sub" class="mt-0.5 font-body text-[13px] text-light-on-surface-variant tabular-nums truncate"></p>
             </div>
-            <div id="daily-bars" class="shrink-0 self-end" title="Daily spend, last 7 days"></div>
+            <div id="daily-bars" class="cq-visual shrink-0 self-end" title="Daily spend, last 7 days"></div>
           </article>
         </section>
 
-        <!-- Two-column dashboard -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Dashboard: two columns on wide screens, stacked below 1280px -->
+        <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-5 items-start">
 
           <!-- Left column -->
-          <div class="lg:col-span-7 flex flex-col gap-gutter-lg min-w-0">
+          <div class="flex flex-col gap-5 min-w-0">
 
             <!-- Spending overview -->
-            <article class="k-card p-gutter-lg flex flex-col gap-gutter-md">
-              <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                <div class="flex items-center gap-3">
-                  <span class="material-symbols-outlined text-[26px] text-gold-300" aria-hidden="true">equalizer</span>
-                  <div>
-                    <h2 class="font-body text-title-lg text-light-on-surface">Spending Overview</h2>
-                    <p id="overview-sub" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"></p>
+            <article class="k-card p-5 flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[22px] text-gold-300 shrink-0" aria-hidden="true">equalizer</span>
+                  <div class="min-w-0">
+                    <h2 class="font-body text-title-lg text-light-on-surface whitespace-nowrap">Spending Overview</h2>
+                    <p id="overview-sub" class="font-body text-[12.5px] text-light-on-surface-variant tabular-nums truncate"></p>
                   </div>
                 </div>
-                <select id="range-select" class="pill-select" aria-label="Chart range">
+                <select id="range-select" class="pill-select shrink-0" aria-label="Chart range">
                   <option value="6">Last 6 Months</option>
                   <option value="12">Last 12 Months</option>
                 </select>
               </header>
-              <div class="chart-box h-64 md:h-72">
+              <div class="chart-box h-52 md:h-60">
                 <canvas id="monthly-bar-chart" role="img" aria-label="Monthly spending"></canvas>
               </div>
             </article>
 
             <!-- Recent transactions -->
-            <article class="k-card p-gutter-lg flex flex-col gap-gutter-sm">
-              <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm">
-                <div class="flex items-center gap-3">
-                  <span class="material-symbols-outlined text-[26px] text-gold-300" aria-hidden="true">receipt_long</span>
-                  <h2 class="font-body text-title-lg text-light-on-surface">Recent Transactions</h2>
+            <article class="k-card p-5 flex flex-col gap-1">
+              <header class="flex items-center justify-between gap-3 pb-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[22px] text-gold-300 shrink-0" aria-hidden="true">receipt_long</span>
+                  <h2 class="font-body text-title-lg text-light-on-surface whitespace-nowrap">Recent Transactions</h2>
                 </div>
-                <a href="transactions.html" class="inline-flex items-center gap-1.5 whitespace-nowrap font-label text-[15px] text-gold-300 hover:text-gold-200 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <a href="transactions.html" class="shrink-0 inline-flex items-center gap-1 whitespace-nowrap font-label text-[13.5px] text-gold-300 hover:text-gold-200 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                   <span>View all</span>
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
                 </a>
               </header>
 
               <ul id="recent-list" class="flex flex-col divide-y divide-white/[0.06] border-t border-white/[0.06]"></ul>
 
-              <div id="recent-empty" class="hidden py-section flex-col items-center justify-center text-center gap-gutter-md">
-                <span class="w-14 h-14 rounded-full icon-chip flex items-center justify-center" aria-hidden="true">
-                  <span class="material-symbols-outlined text-[26px]">receipt_long</span>
+              <div id="recent-empty" class="hidden py-8 flex-col items-center justify-center text-center gap-3">
+                <span class="w-12 h-12 rounded-full icon-chip flex items-center justify-center" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[22px]">receipt_long</span>
                 </span>
                 <div class="max-w-sm">
-                  <h3 class="font-body text-title-lg text-light-on-surface">No expenses yet</h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant mt-1">Record your first expense, or load the sample data from the menu to explore KEZA.</p>
+                  <h3 class="font-body text-title-md text-light-on-surface">No expenses yet</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Record your first expense, or load the sample data from the menu to explore KEZA.</p>
                 </div>
-                <a href="add-expense.html?from=overview" class="btn-gold inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full font-label text-label-lg font-semibold">
+                <a href="add-expense.html?from=overview" class="btn-gold inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full font-label text-[13.5px] font-semibold">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
                   <span>Add your first expense</span>
                 </a>
@@ -144,82 +144,83 @@
             </article>
           </div>
 
-          <!-- Right column -->
-          <div class="lg:col-span-5 flex flex-col gap-gutter-lg min-w-0">
+          <!-- Right column (side-by-side cards between 768px and 1280px) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-5 min-w-0 items-start">
 
             <!-- Monthly progress -->
-            <article class="k-card p-gutter-lg flex flex-col gap-gutter-lg">
-              <header class="flex items-start gap-3">
-                <span class="material-symbols-outlined text-[26px] text-gold-300" aria-hidden="true">hourglass_empty</span>
-                <div>
-                  <h2 class="font-body text-title-lg text-light-on-surface">Monthly Progress</h2>
-                  <p id="progress-sub" class="font-body text-body-md text-light-on-surface-variant tabular-nums mt-0.5"></p>
+            <article class="k-card cq p-5 flex flex-col gap-4">
+              <header class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[22px] text-gold-300 shrink-0" aria-hidden="true">hourglass_empty</span>
+                <div class="min-w-0">
+                  <h2 class="font-body text-title-lg text-light-on-surface whitespace-nowrap">Monthly Progress</h2>
+                  <p id="progress-sub" class="font-body text-[13px] text-light-on-surface-variant tabular-nums"></p>
                 </div>
               </header>
 
-              <div class="flex flex-col sm:flex-row items-center gap-gutter-lg">
-                <div class="relative w-44 h-44 shrink-0">
-                  <div class="chart-box h-44">
+              <div class="cq-row gap-5">
+                <div class="relative w-[132px] h-[132px] shrink-0">
+                  <div class="chart-box h-[132px]">
                     <canvas id="progress-ring" role="img" aria-label="Budget used this month"></canvas>
                   </div>
                   <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-                    <span id="ring-spent" class="font-body text-[24px] font-medium text-gold-200 tabular-nums">₹0</span>
-                    <span id="ring-of" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"></span>
+                    <span id="ring-spent" class="font-body text-[18px] font-medium text-gold-200 tabular-nums leading-6">₹0</span>
+                    <span id="ring-of" class="font-body text-[11.5px] text-light-on-surface-variant tabular-nums"></span>
                   </div>
                 </div>
-                <ul class="flex-1 w-full flex flex-col gap-gutter-md">
-                  <li class="flex items-center justify-between gap-gutter-sm">
-                    <span class="flex items-center gap-2 font-body text-body-md text-[#CFC9BE]"><span class="w-3 h-3 rounded-full bg-gold-300" aria-hidden="true"></span>Spent</span>
-                    <span id="legend-spent" class="font-body text-[15px] font-medium text-light-on-surface tabular-nums"></span>
-                  </li>
-                  <li class="flex items-center justify-between gap-gutter-sm">
-                    <span class="flex items-center gap-2 font-body text-body-md text-[#CFC9BE]"><span id="legend-remaining-dot" class="w-3 h-3 rounded-full bg-gold-600" aria-hidden="true"></span><span id="legend-remaining-label">Remaining</span></span>
-                    <span id="legend-remaining" class="font-body text-[15px] font-medium text-light-on-surface tabular-nums"></span>
-                  </li>
-                  <li class="flex items-center justify-between gap-gutter-sm">
-                    <span class="flex items-center gap-2 font-body text-body-md text-[#CFC9BE]"><span class="w-3 h-3 rounded-full bg-ink-600 border border-white/20" aria-hidden="true"></span>Daily allowance</span>
-                    <span id="legend-projected" class="font-body text-[15px] font-medium text-light-on-surface tabular-nums"></span>
-                  </li>
-                </ul>
+                <!-- Labels left, amounts right-aligned in their own column -->
+                <dl class="w-full min-w-0 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2.5">
+                  <dt class="flex items-center gap-2 min-w-0 font-body text-[13.5px] text-[#CFC9BE]">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gold-300 shrink-0" aria-hidden="true"></span><span class="truncate">Spent</span>
+                  </dt>
+                  <dd id="legend-spent" class="font-body text-[14px] font-medium text-light-on-surface tabular-nums text-right whitespace-nowrap"></dd>
+                  <dt class="flex items-center gap-2 min-w-0 font-body text-[13.5px] text-[#CFC9BE]">
+                    <span id="legend-remaining-dot" class="w-2.5 h-2.5 rounded-full bg-gold-600 shrink-0" aria-hidden="true"></span><span id="legend-remaining-label" class="truncate">Remaining</span>
+                  </dt>
+                  <dd id="legend-remaining" class="font-body text-[14px] font-medium text-light-on-surface tabular-nums text-right whitespace-nowrap"></dd>
+                  <dt class="flex items-center gap-2 min-w-0 font-body text-[13.5px] text-[#CFC9BE]">
+                    <span class="w-2.5 h-2.5 rounded-full bg-ink-600 border border-white/20 shrink-0" aria-hidden="true"></span><span class="truncate">Daily allowance</span>
+                  </dt>
+                  <dd id="legend-projected" class="font-body text-[14px] font-medium text-light-on-surface tabular-nums text-right whitespace-nowrap"></dd>
+                </dl>
               </div>
 
-              <div id="progress-tip" class="flex items-center gap-3 px-gutter-md py-3 rounded-2xl bg-gradient-to-r from-gold-800/80 to-gold-800/20 border border-gold-400/10">
-                <span id="progress-tip-icon" class="material-symbols-outlined text-[22px] text-gold-300" aria-hidden="true">lightbulb</span>
-                <p id="progress-tip-text" class="font-body text-body-md text-gold-200"></p>
+              <div id="progress-tip" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-gold-800/80 to-gold-800/20 border border-gold-400/10">
+                <span id="progress-tip-icon" class="material-symbols-outlined text-[19px] text-gold-300 shrink-0" aria-hidden="true">lightbulb</span>
+                <p id="progress-tip-text" class="font-body text-[13px] text-gold-200 min-w-0"></p>
               </div>
             </article>
 
             <!-- Top categories -->
-            <article class="k-card p-gutter-lg flex flex-col gap-gutter-md">
-              <header class="flex items-center justify-between gap-gutter-sm">
-                <h2 class="font-body text-title-lg text-light-on-surface">Top Categories</h2>
-                <select id="category-month-select" class="pill-select" aria-label="Category period">
+            <article class="k-card cq p-5 flex flex-col gap-4">
+              <header class="flex items-center justify-between gap-3">
+                <h2 class="font-body text-title-lg text-light-on-surface whitespace-nowrap">Top Categories</h2>
+                <select id="category-month-select" class="pill-select shrink-0" aria-label="Category period">
                   <option value="0">This Month</option>
                   <option value="-1">Last Month</option>
                 </select>
               </header>
-              <div class="flex flex-col sm:flex-row items-center gap-gutter-lg">
-                <div class="relative w-40 h-40 shrink-0">
-                  <div class="chart-box h-40">
+              <div class="cq-row gap-5">
+                <div class="relative w-[124px] h-[124px] shrink-0">
+                  <div class="chart-box h-[124px]">
                     <canvas id="category-doughnut" role="img" aria-label="Spending by category"></canvas>
                   </div>
                   <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-                    <span id="doughnut-total" class="font-body text-[21px] font-medium text-light-on-surface tabular-nums">₹0</span>
-                    <span class="font-body text-body-sm text-light-on-surface-variant">Total</span>
+                    <span id="doughnut-total" class="font-body text-[16px] font-medium text-light-on-surface tabular-nums leading-5">₹0</span>
+                    <span class="font-body text-[11.5px] text-light-on-surface-variant">Total</span>
                   </div>
                 </div>
-                <ul id="category-legend" class="flex-1 w-full flex flex-col gap-3"></ul>
+                <ul id="category-legend" class="w-full min-w-0 flex flex-col gap-2"></ul>
               </div>
             </article>
 
             <!-- Insight banner -->
-            <article class="k-card k-card-glow px-gutter-lg py-gutter-md flex items-center gap-gutter-md overflow-hidden">
-              <span class="w-11 h-11 rounded-full icon-chip flex items-center justify-center shrink-0" aria-hidden="true">
-                <span id="insight-icon" class="material-symbols-outlined text-[24px]">trending_down</span>
+            <article class="k-card k-card-glow md:col-span-2 xl:col-span-1 px-5 py-3.5 flex items-center gap-3 overflow-hidden">
+              <span class="w-10 h-10 rounded-full icon-chip flex items-center justify-center shrink-0" aria-hidden="true">
+                <span id="insight-icon" class="material-symbols-outlined text-[21px]">trending_down</span>
               </span>
               <div class="flex-1 min-w-0">
-                <p id="insight-title" class="font-body text-[16px] font-medium text-gold-200"></p>
-                <p id="insight-text" class="font-body text-body-sm text-light-on-surface-variant mt-0.5"></p>
+                <p id="insight-title" class="font-body text-[14.5px] font-medium text-gold-200"></p>
+                <p id="insight-text" class="font-body text-[12.5px] text-light-on-surface-variant"></p>
               </div>
               <div id="insight-spark" class="hidden sm:block shrink-0"></div>
             </article>

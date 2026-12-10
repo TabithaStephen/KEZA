@@ -39,7 +39,7 @@
       $('total-change-icon').textContent = summary.change <= 0 ? 'arrow_downward' : 'arrow_upward';
       $('total-change').textContent = fmt.pct(summary.change) + ' vs last month';
     }
-    $('total-spark').innerHTML = KEZA.charts.sparkline(sixMonths.map(function (s) { return s.total; }), 96, 56);
+    $('total-spark').innerHTML = KEZA.charts.sparkline(sixMonths.map(function (s) { return s.total; }), 80, 44);
 
     // Monthly budget
     const used = budget > 0 ? (summary.total / budget) * 100 : 0;
@@ -47,13 +47,13 @@
     $('budget-used').textContent = Math.round(used) + '% utilised';
     $('budget-used').classList.toggle('text-gold-300', used <= 100);
     $('budget-used').classList.toggle('text-earth-terracotta', used > 100);
-    $('budget-mini-ring').innerHTML = KEZA.charts.miniRing(used, 76);
+    $('budget-mini-ring').innerHTML = KEZA.charts.miniRing(used, 58);
 
     // Average daily spend
     $('daily-avg').textContent = fmt.inr(Math.round(summary.dailyAvg));
     $('daily-sub').textContent = summary.count + (summary.count === 1 ? ' entry' : ' entries') +
       ' · ' + fmt.inr(Math.round(summary.avgExpense)) + ' avg';
-    $('daily-bars').innerHTML = KEZA.charts.miniBars(dailyTotals(expenses, today, 7), 64, 56);
+    $('daily-bars').innerHTML = KEZA.charts.miniBars(dailyTotals(expenses, today, 7), 54, 42);
   }
 
   function renderOverviewChart(expenses, summary) {
@@ -119,18 +119,18 @@
     KEZA.charts.categoryDoughnut($('category-doughnut'), rows);
 
     $('category-legend').innerHTML = rows.length ? rows.map(function (r) {
-      return '<li><a href="transactions.html?month=' + key + '&category=' + r.category.id + '" class="flex items-center justify-between gap-gutter-sm rounded-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">' +
+      return '<li><a href="transactions.html?month=' + key + '&category=' + r.category.id + '" class="flex items-center justify-between gap-3 rounded-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">' +
         '<span class="flex items-center gap-2.5 min-w-0">' +
-          '<span class="material-symbols-outlined text-[19px] shrink-0" style="color:' + r.category.color + '" aria-hidden="true">' + r.category.icon + '</span>' +
-          '<span class="font-body text-[15px] text-[#E7E2D9] truncate group-hover:text-gold-200">' + fmt.escapeHtml(r.category.label) + '</span>' +
+          '<span class="material-symbols-outlined text-[17px] shrink-0" style="color:' + r.category.color + '" aria-hidden="true">' + r.category.icon + '</span>' +
+          '<span class="font-body text-[13.5px] text-[#E7E2D9] truncate group-hover:text-gold-200">' + fmt.escapeHtml(r.category.label) + '</span>' +
         '</span>' +
-        '<span class="font-body text-[15px] text-light-on-surface tabular-nums shrink-0" title="' + fmt.inr(r.total) + '">' + r.share + '%</span>' +
+        '<span class="font-body text-[13.5px] text-light-on-surface tabular-nums shrink-0" title="' + fmt.inr(r.total) + '">' + r.share + '%</span>' +
       '</a></li>';
-    }).join('') : '<li class="font-body text-body-md text-light-on-surface-variant">No spending recorded for ' + fmt.monthLabel(key, 'name') + '.</li>';
+    }).join('') : '<li class="font-body text-[13px] text-light-on-surface-variant text-center">No spending recorded for ' + fmt.monthLabel(key, 'name') + '.</li>';
   }
 
   function renderInsight(summary, sixMonths) {
-    $('insight-spark').innerHTML = KEZA.charts.sparkline(sixMonths.map(function (s) { return s.total; }), 110, 48);
+    $('insight-spark').innerHTML = KEZA.charts.sparkline(sixMonths.map(function (s) { return s.total; }), 96, 40);
     if (summary.change === null) {
       $('insight-icon').textContent = 'insights';
       $('insight-title').textContent = 'Building your spending history';
@@ -152,19 +152,19 @@
 
     list.innerHTML = recent.map(function (tx) {
       const cat = KEZA.getCategory(tx.category);
-      return '<li data-id="' + tx.id + '" class="relative flex items-center gap-gutter-md py-3">' +
-        '<span class="w-11 h-11 rounded-full icon-chip flex items-center justify-center shrink-0" aria-hidden="true">' +
-          '<span class="material-symbols-outlined icon-filled text-[22px]">' + cat.icon + '</span>' +
+      return '<li data-id="' + tx.id + '" class="relative flex items-center gap-3 py-2.5">' +
+        '<span class="w-9 h-9 rounded-full icon-chip flex items-center justify-center shrink-0" aria-hidden="true">' +
+          '<span class="material-symbols-outlined icon-filled text-[18px]">' + cat.icon + '</span>' +
         '</span>' +
         '<div class="min-w-0 flex-1">' +
-          '<p class="font-body text-[15px] font-medium text-light-on-surface truncate">' + fmt.escapeHtml(cat.label) + '</p>' +
-          '<p class="font-body text-body-sm text-light-on-surface-variant truncate">' + fmt.escapeHtml(tx.title) +
+          '<p class="font-body text-[14px] font-medium text-light-on-surface truncate">' + fmt.escapeHtml(cat.label) + '</p>' +
+          '<p class="font-body text-[12.5px] text-light-on-surface-variant truncate">' + fmt.escapeHtml(tx.title) +
             '<span class="sm:hidden"> · ' + fmt.dateLabel(tx.date) + '</span></p>' +
         '</div>' +
-        '<span class="hidden sm:block w-28 text-center font-body text-body-sm text-light-on-surface-variant tabular-nums shrink-0">' + fmt.dateLabel(tx.date) + '</span>' +
-        '<span class="sm:w-24 text-right font-body text-[15px] font-medium text-light-on-surface tabular-nums shrink-0">-' + fmt.inr(tx.amount) + '</span>' +
-        '<button type="button" data-menu class="w-8 h-8 rounded-full flex items-center justify-center text-light-outline hover:text-gold-300 hover:bg-white/[0.05] shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" aria-label="Actions for ' + fmt.escapeHtml(tx.title) + '" aria-haspopup="menu" aria-expanded="false">' +
-          '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>' +
+        '<span class="hidden sm:block w-24 text-center font-body text-[12.5px] text-light-on-surface-variant tabular-nums shrink-0">' + fmt.dateLabel(tx.date) + '</span>' +
+        '<span class="sm:w-20 text-right font-body text-[14px] font-medium text-light-on-surface tabular-nums shrink-0">-' + fmt.inr(tx.amount) + '</span>' +
+        '<button type="button" data-menu class="w-7 h-7 rounded-full flex items-center justify-center text-light-outline hover:text-gold-300 hover:bg-white/[0.05] shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" aria-label="Actions for ' + fmt.escapeHtml(tx.title) + '" aria-haspopup="menu" aria-expanded="false">' +
+          '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span>' +
         '</button>' +
       '</li>';
     }).join('');

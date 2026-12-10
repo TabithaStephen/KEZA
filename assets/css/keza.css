@@ -40,7 +40,8 @@ body {
 .k-card {
   background: linear-gradient(180deg, #171718 0%, #121213 100%);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 20px;
+  border-radius: 16px;
+  min-width: 0; /* let cards shrink inside grid/flex columns */
   box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.035) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.75);
 }
 
@@ -112,14 +113,35 @@ body {
   background: linear-gradient(90deg, rgba(226, 182, 95, 0.45), transparent);
 }
 
+/* ---------- Container-aware layouts ----------
+ * .cq makes an element a size container; children then adapt to the
+ * card's real width (not the window), so cards never overflow.        */
+.cq {
+  container-type: inline-size;
+}
+.cq-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+@container (min-width: 380px) {
+  .cq-row { flex-direction: row; align-items: center; }
+}
+/* Small decorative graphics in stat cards hide when the card is narrow. */
+.cq-visual { display: none; }
+@container (min-width: 250px) {
+  .cq-visual { display: block; }
+}
+
 /* Gold pill selects in card headers ("Last 6 Months"). */
 .pill-select {
   appearance: none;
   background: #1A1A1C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23CFC9BE' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 9999px;
-  padding: 6px 32px 6px 14px;
-  font-size: 13px;
+  padding: 5px 30px 5px 12px;
+  font-size: 12.5px;
+  white-space: nowrap;
   color: #E7E2D9;
   cursor: pointer;
 }

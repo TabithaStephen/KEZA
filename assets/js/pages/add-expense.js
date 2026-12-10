@@ -13,7 +13,7 @@
     analytics: { href: 'analytics.html', label: 'Analytics' },
   };
 
-  const PILL_BASE = 'category-pill flex items-center gap-2.5 px-4 py-3 rounded-full border transition-colors duration-state-change ease-state-change peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold-300';
+  const PILL_BASE = 'category-pill flex items-center gap-2 px-3.5 py-2 rounded-full border whitespace-nowrap transition-colors duration-state-change ease-state-change peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold-300';
   const PILL_ACTIVE = ['border-gold-300', 'bg-gold-400/15', 'text-gold-200', 'shadow-gold'];
   const PILL_IDLE = ['border-white/[0.08]', 'bg-ink-900', 'text-light-on-surface-variant', 'hover:border-gold-400/40', 'hover:text-light-on-surface'];
 
@@ -27,8 +27,8 @@
       return '<label class="category-option cursor-pointer">' +
         '<input type="radio" name="category" value="' + cat.id + '" class="sr-only peer"' + (i === 0 ? ' checked' : '') + '>' +
         '<span class="' + PILL_BASE + '">' +
-          '<span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">' + cat.icon + '</span>' +
-          '<span class="font-label text-label-lg">' + fmt.escapeHtml(cat.short) + '</span>' +
+          '<span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">' + cat.icon + '</span>' +
+          '<span class="font-label text-[13.5px] truncate">' + fmt.escapeHtml(cat.short) + '</span>' +
         '</span></label>';
     }).join('');
   }
@@ -56,7 +56,7 @@
     const pct = budget > 0 ? (after / budget) * 100 : 0;
 
     document.getElementById('panel-month').textContent = fmt.monthLabel(key) + ' budget';
-    document.getElementById('panel-ring').innerHTML = KEZA.charts.miniRing(pct, 92);
+    document.getElementById('panel-ring').innerHTML = KEZA.charts.miniRing(pct, 76);
     const leftEl = document.getElementById('panel-left');
     leftEl.textContent = left >= 0 ? fmt.inr(left) : '-' + fmt.inr(-left);
     leftEl.classList.toggle('text-gold-200', left >= 0);

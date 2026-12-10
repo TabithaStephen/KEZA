@@ -18,89 +18,89 @@
     <div id="app-sidebar-slot" data-active="analytics"></div>
 
     <!-- Main Content Area -->
-    <main class="flex-1 min-w-0 px-gutter-md py-gutter-lg md:px-gutter-xl md:py-gutter-xl lg:pl-10">
-      <div class="max-w-[1240px] mx-auto flex flex-col gap-gutter-lg">
+    <main class="flex-1 min-w-0 px-4 py-5 md:px-6 md:py-6 lg:px-7">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-5">
 
         <!-- Page Header -->
-        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
-          <div class="flex items-start gap-gutter-md">
-            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden mt-1 inline-flex items-center justify-center w-11 h-11 rounded-full btn-ghost shrink-0">
+        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="flex items-start gap-3 min-w-0">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden mt-1 inline-flex items-center justify-center w-10 h-10 rounded-full btn-ghost shrink-0">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
             </button>
             <div>
               <p id="period-label" class="eyebrow tabular-nums"></p>
-              <h1 class="font-display text-[40px] leading-[44px] md:text-[58px] md:leading-[62px] font-semibold text-light-on-surface mt-2">Analytics</h1>
-              <p class="font-body text-[16px] md:text-[18px] text-light-on-surface-variant mt-1">Understand where your money goes and how your spending pace shifts over time.</p>
+              <h1 class="font-display text-[32px] leading-[36px] md:text-[44px] md:leading-[48px] font-semibold text-light-on-surface mt-1.5">Analytics</h1>
+              <p class="font-body text-[14px] md:text-[15px] text-light-on-surface-variant mt-1">Understand where your money goes and how your spending pace shifts over time.</p>
             </div>
           </div>
-          <a href="add-expense.html?from=analytics" class="btn-gold self-start inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-full font-label text-[16px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-200">
-            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+          <a href="add-expense.html?from=analytics" class="btn-gold self-start shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-label text-[14px] font-semibold whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-200">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
             <span>Add Expense</span>
           </a>
         </header>
 
         <!-- Key indicators -->
-        <section aria-label="Key spending indicators" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <section aria-label="Key spending indicators" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
 
           <!-- 1. Monthly Expenditure -->
-          <article class="k-card k-card-glow p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <header class="flex items-center gap-3">
-              <span class="material-symbols-outlined text-[22px] text-gold-300" aria-hidden="true">account_balance_wallet</span>
-              <h2 class="font-body text-[15px] text-[#CFC9BE]">Monthly expenditure</h2>
+          <article class="k-card k-card-glow p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-gold-300 shrink-0" aria-hidden="true">account_balance_wallet</span>
+              <h2 class="font-body text-[14px] text-[#CFC9BE] truncate">Monthly expenditure</h2>
             </header>
             <div>
-              <p id="m-total" class="font-body text-stat-md md:text-stat-lg text-gold-200 tabular-nums">₹0</p>
+              <p id="m-total" class="font-body text-stat-md md:text-stat-lg whitespace-nowrap text-gold-200 tabular-nums">₹0</p>
               <p id="m-budget-share" class="font-body text-body-sm text-light-on-surface-variant mt-1 tabular-nums"></p>
             </div>
-            <div class="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-gutter-xs">
+            <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2 whitespace-nowrap">
               <span id="m-period" class="font-body text-label-md text-light-on-surface-variant"></span>
               <span id="m-left" class="font-body text-label-md font-medium text-gold-300 tabular-nums"></span>
             </div>
           </article>
 
           <!-- 2. Previous Month Comparison -->
-          <article class="k-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <header class="flex items-center gap-3">
-              <span id="c-icon" class="material-symbols-outlined text-[22px] text-gold-300" aria-hidden="true">trending_down</span>
-              <h2 class="font-body text-[15px] text-[#CFC9BE]">vs. Previous month</h2>
+          <article class="k-card p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center gap-2.5 min-w-0">
+              <span id="c-icon" class="material-symbols-outlined text-[20px] text-gold-300 shrink-0" aria-hidden="true">trending_down</span>
+              <h2 class="font-body text-[14px] text-[#CFC9BE] truncate">vs. Previous month</h2>
             </header>
             <div>
-              <p id="c-change" class="font-body text-stat-md md:text-stat-lg text-light-primary tabular-nums">—</p>
+              <p id="c-change" class="font-body text-stat-md md:text-stat-lg whitespace-nowrap text-light-primary tabular-nums">—</p>
               <p id="c-diff" class="font-body text-body-sm text-light-on-surface-variant mt-1 tabular-nums"></p>
             </div>
-            <div class="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-gutter-xs">
+            <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2 whitespace-nowrap">
               <span id="c-prev-label" class="font-body text-label-md text-light-on-surface-variant"></span>
               <span id="c-prev-total" class="font-body text-label-md font-medium text-light-on-surface tabular-nums"></span>
             </div>
           </article>
 
           <!-- 3. Average Daily Expenditure -->
-          <article class="k-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <header class="flex items-center gap-3">
-              <span class="material-symbols-outlined text-[22px] text-gold-300" aria-hidden="true">calendar_month</span>
-              <h2 class="font-body text-[15px] text-[#CFC9BE]">Average daily spend</h2>
+          <article class="k-card p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-gold-300 shrink-0" aria-hidden="true">calendar_month</span>
+              <h2 class="font-body text-[14px] text-[#CFC9BE] truncate">Average daily spend</h2>
             </header>
             <div>
-              <p id="d-avg" class="font-body text-stat-md md:text-stat-lg text-light-on-surface tabular-nums">₹0</p>
+              <p id="d-avg" class="font-body text-stat-md md:text-stat-lg whitespace-nowrap text-light-on-surface tabular-nums">₹0</p>
               <p id="d-days" class="font-body text-body-sm text-light-on-surface-variant mt-1 tabular-nums"></p>
             </div>
-            <div class="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-gutter-xs">
+            <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2 whitespace-nowrap">
               <span id="d-prev-label" class="font-body text-label-md text-light-on-surface-variant"></span>
               <span id="d-prev" class="font-body text-label-md font-medium text-light-on-surface tabular-nums"></span>
             </div>
           </article>
 
           <!-- 4. Highest Spending Category -->
-          <article class="k-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <header class="flex items-center gap-3">
-              <span id="h-icon" class="material-symbols-outlined text-[22px] text-gold-300" aria-hidden="true">restaurant</span>
-              <h2 class="font-body text-[15px] text-[#CFC9BE]">Highest category</h2>
+          <article class="k-card p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center gap-2.5 min-w-0">
+              <span id="h-icon" class="material-symbols-outlined text-[20px] text-gold-300 shrink-0" aria-hidden="true">restaurant</span>
+              <h2 class="font-body text-[14px] text-[#CFC9BE] truncate">Highest category</h2>
             </header>
             <div>
               <p id="h-name" class="font-body text-headline-md text-light-on-surface">—</p>
               <p id="h-detail" class="font-body text-body-sm text-light-on-surface-variant mt-1 tabular-nums"></p>
             </div>
-            <div class="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-gutter-xs">
+            <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2 whitespace-nowrap">
               <span class="font-body text-label-md text-light-on-surface-variant">Transactions</span>
               <span id="h-count" class="font-body text-label-md font-medium text-light-on-surface tabular-nums"></span>
             </div>
@@ -108,29 +108,29 @@
         </section>
 
         <!-- Trend + breakdown -->
-        <section aria-label="Spending trends and category breakdown" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <section aria-label="Spending trends and category breakdown" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
 
           <!-- Monthly Spending Trend -->
-          <article class="lg:col-span-7 k-card p-gutter-lg flex flex-col justify-between gap-gutter-lg min-w-0">
-            <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
-              <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-[26px] text-gold-300" aria-hidden="true">monitoring</span>
+          <article class="xl:col-span-7 k-card p-5 flex flex-col justify-between gap-4 min-w-0">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-gold-300 shrink-0" aria-hidden="true">monitoring</span>
                 <div>
-                  <h2 class="font-body text-title-lg text-light-on-surface">Monthly spending trend</h2>
-                  <p id="trend-subtitle" class="font-body text-body-sm text-light-on-surface-variant"></p>
+                  <h2 class="font-body text-title-lg text-light-on-surface whitespace-nowrap">Monthly spending trend</h2>
+                  <p id="trend-subtitle" class="font-body text-[12.5px] text-light-on-surface-variant truncate"></p>
                 </div>
               </div>
-              <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] self-start sm:self-auto">
+              <div class="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] whitespace-nowrap">
                 <span class="font-body text-label-md text-light-on-surface-variant">6-mo avg</span>
                 <span id="trend-avg" class="font-body text-label-lg text-gold-200 tabular-nums">₹0</span>
               </div>
             </header>
 
-            <div class="chart-box h-64 md:h-72">
+            <div class="chart-box h-56 md:h-60">
               <canvas id="trend-chart" role="img" aria-label="Monthly spending trend for the last six months"></canvas>
             </div>
 
-            <footer class="pt-gutter-md border-t border-white/[0.06] grid grid-cols-2 sm:grid-cols-3 gap-gutter-md">
+            <footer class="pt-3 border-t border-white/[0.06] grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div>
                 <p class="font-body text-label-md text-light-on-surface-variant">Peak month</p>
                 <p id="peak-month" class="font-body text-title-md text-light-on-surface tabular-nums mt-0.5">—</p>
@@ -147,38 +147,38 @@
           </article>
 
           <!-- Category Breakdown -->
-          <article class="lg:col-span-5 k-card p-gutter-lg flex flex-col gap-gutter-lg min-w-0">
+          <article class="xl:col-span-5 k-card p-5 flex flex-col gap-4 min-w-0">
             <header>
               <h2 class="font-body text-title-lg text-light-on-surface">Category breakdown</h2>
               <p id="breakdown-subtitle" class="font-body text-body-sm text-light-on-surface-variant"></p>
             </header>
 
             <div class="flex items-center justify-center">
-              <div class="relative w-48 h-48">
-                <div class="chart-box h-48">
+              <div class="relative w-40 h-40">
+                <div class="chart-box h-40">
                   <canvas id="breakdown-doughnut" role="img" aria-label="Category-wise spending this month"></canvas>
                 </div>
                 <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-                  <span id="breakdown-total" class="font-body text-[22px] font-medium text-light-on-surface tabular-nums">₹0</span>
+                  <span id="breakdown-total" class="font-body text-[19px] font-medium text-light-on-surface tabular-nums">₹0</span>
                   <span id="breakdown-month" class="font-body text-body-sm text-light-on-surface-variant"></span>
                 </div>
               </div>
             </div>
 
-            <ul id="breakdown-list" class="flex flex-col gap-gutter-md"></ul>
+            <ul id="breakdown-list" class="flex flex-col gap-3"></ul>
           </article>
         </section>
 
         <!-- Monthly Summaries -->
         <section aria-labelledby="monthly-summary-heading" class="k-card overflow-hidden">
-          <header class="px-gutter-lg py-gutter-md border-b border-white/[0.06] flex items-center gap-3">
-            <span class="material-symbols-outlined text-[26px] text-gold-300" aria-hidden="true">calendar_view_month</span>
+          <header class="px-5 py-3.5 border-b border-white/[0.06] flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-gold-300 shrink-0" aria-hidden="true">calendar_view_month</span>
             <div>
               <h2 id="monthly-summary-heading" class="font-body text-title-lg text-light-on-surface">Monthly summaries</h2>
               <p class="font-body text-body-sm text-light-on-surface-variant">Totals, entries and top category for each month in the window</p>
             </div>
           </header>
-          <div class="hidden md:grid md:grid-cols-12 gap-gutter-md px-gutter-lg py-3.5 border-b border-white/[0.06] bg-white/[0.015]">
+          <div class="hidden md:grid md:grid-cols-12 gap-4 px-5 py-3 border-b border-white/[0.06] bg-white/[0.015]">
             <span class="md:col-span-3 font-label text-label-md uppercase tracking-[0.14em] text-light-on-surface-variant">Month</span>
             <span class="md:col-span-2 font-label text-label-md uppercase tracking-[0.14em] text-light-on-surface-variant">Entries</span>
             <span class="md:col-span-3 font-label text-label-md uppercase tracking-[0.14em] text-light-on-surface-variant">Top category</span>

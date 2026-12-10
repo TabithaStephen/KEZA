@@ -98,13 +98,13 @@
 
     $('breakdown-list').innerHTML = rows.length ? rows.map(function (r) {
       return '<li><a href="transactions.html?month=' + summary.key + '&category=' + r.category.id + '" class="flex flex-col gap-1.5 rounded-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary">' +
-        '<div class="flex items-center justify-between gap-gutter-sm">' +
-          '<div class="flex items-center gap-gutter-sm min-w-0">' +
-            '<span class="material-symbols-outlined text-[19px] shrink-0" style="color:' + r.category.color + '" aria-hidden="true">' + r.category.icon + '</span>' +
-            '<span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface truncate group-hover:text-light-primary group-hover:underline">' + fmt.escapeHtml(r.category.label) + '</span>' +
+        '<div class="flex items-center justify-between gap-3">' +
+          '<div class="flex items-center gap-2 min-w-0">' +
+            '<span class="material-symbols-outlined text-[17px] shrink-0" style="color:' + r.category.color + '" aria-hidden="true">' + r.category.icon + '</span>' +
+            '<span class="font-body text-[13.5px] text-light-on-surface truncate group-hover:text-light-primary group-hover:underline">' + fmt.escapeHtml(r.category.label) + '</span>' +
           '</div>' +
           '<div class="flex items-center gap-gutter-sm shrink-0 tabular-nums">' +
-            '<span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">' + fmt.inr(r.total) + '</span>' +
+            '<span class="font-body text-[13.5px] font-medium text-light-on-surface">' + fmt.inr(r.total) + '</span>' +
             '<span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant w-9 text-right">' + r.share + '%</span>' +
           '</div>' +
         '</div>' +
@@ -121,7 +121,7 @@
       const top = stats.categoryBreakdown(stats.inMonth(expenses, s.key))[0];
       const used = budget > 0 ? Math.round((s.total / budget) * 100) : 0;
       const isCurrent = s.key === currentKey;
-      return '<li><a href="transactions.html?month=' + s.key + '" class="grid grid-cols-2 md:grid-cols-12 items-center gap-gutter-sm md:gap-gutter-md px-gutter-lg py-gutter-md hover:bg-white/[0.02] transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-light-primary">' +
+      return '<li><a href="transactions.html?month=' + s.key + '" class="grid grid-cols-2 md:grid-cols-12 items-center gap-gutter-sm md:gap-gutter-md px-5 py-3 hover:bg-white/[0.02] transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-light-primary">' +
         '<div class="md:col-span-3 flex items-center gap-gutter-sm">' +
           '<span data-design-text-token="title-md" class="font-title text-title-md ' + (isCurrent ? 'text-light-primary' : 'text-light-on-surface') + '">' + fmt.monthLabel(s.key) + '</span>' +
           (isCurrent ? '<span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-gold-400/10 border border-gold-400/20 font-label text-label-sm text-gold-300">So far</span>' : '') +

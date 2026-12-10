@@ -21,25 +21,25 @@
     { id: 'settings', label: 'Settings', icon: 'settings', soon: true },
   ];
 
-  const LINK_BASE = 'flex items-center gap-gutter-md px-5 py-3 rounded-full font-label text-[15px] leading-5';
+  const LINK_BASE = 'flex items-center gap-3 px-4 py-2.5 rounded-full font-label text-[14px] leading-5 whitespace-nowrap';
   const LINK_IDLE = LINK_BASE + ' text-light-on-surface-variant hover:bg-white/[0.04] hover:text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
   const LINK_ACTIVE = LINK_BASE + ' btn-gold font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-200';
 
   function navItem(item, active) {
     if (item.soon) {
       return '<li><span aria-disabled="true" title="Coming soon" class="' + LINK_BASE + ' text-light-outline cursor-not-allowed">' +
-        '<span class="material-symbols-outlined text-[22px]" aria-hidden="true">' + item.icon + '</span>' +
+        '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + item.icon + '</span>' +
         '<span class="flex-1">' + item.label + '</span>' +
-        '<span class="font-label text-label-sm text-light-outline/80 px-2 py-0.5 rounded-full border border-white/[0.06]">Soon</span>' +
+        '<span class="font-label text-[10px] leading-4 text-light-outline/80 px-1.5 rounded-full border border-white/[0.06]">Soon</span>' +
         '</span></li>';
     }
     if (item.id === active) {
       return '<li><a href="' + item.href + '" aria-current="page" class="' + LINK_ACTIVE + '">' +
-        '<span class="material-symbols-outlined icon-filled text-[22px]" aria-hidden="true">' + item.icon + '</span>' +
+        '<span class="material-symbols-outlined icon-filled text-[20px]" aria-hidden="true">' + item.icon + '</span>' +
         '<span>' + item.label + '</span></a></li>';
     }
     return '<li><a href="' + item.href + '" class="' + LINK_IDLE + '">' +
-      '<span class="material-symbols-outlined text-[22px]" aria-hidden="true">' + item.icon + '</span>' +
+      '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + item.icon + '</span>' +
       '<span>' + item.label + '</span></a></li>';
   }
 
@@ -51,14 +51,14 @@
 
     slot.outerHTML =
       '<div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden lg:hidden" aria-hidden="true"></div>' +
-      '<aside id="app-sidebar" aria-label="Primary navigation" class="k-card fixed inset-y-0 left-0 z-40 w-[264px] !rounded-none lg:!rounded-[28px] flex flex-col justify-between px-gutter-md py-gutter-xl overflow-y-auto transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-4 lg:m-4 lg:mr-0 lg:h-[calc(100vh-32px)] lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter">' +
-        '<div class="flex flex-col gap-gutter-xl">' +
-          '<div class="flex items-start justify-between gap-gutter-sm px-5">' +
+      '<aside id="app-sidebar" aria-label="Primary navigation" class="k-card fixed inset-y-0 left-0 z-40 w-[232px] !rounded-none lg:!rounded-[22px] flex flex-col justify-between px-3 py-6 overflow-y-auto transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-3 lg:m-3 lg:mr-0 lg:h-[calc(100vh-24px)] lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter">' +
+        '<div class="flex flex-col gap-6">' +
+          '<div class="flex items-start justify-between gap-gutter-sm px-4">' +
             '<div>' +
               '<a href="index.html" class="inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm">' +
-                '<span class="font-brand text-[38px] leading-none tracking-[0.08em] text-gold-gradient font-medium">KEZA</span>' +
+                '<span class="font-brand text-[30px] leading-none tracking-[0.08em] text-gold-gradient font-medium">KEZA</span>' +
               '</a>' +
-              '<p class="font-body text-[14px] text-light-on-surface-variant mt-2">Wealth, with intention.</p>' +
+              '<p class="font-body text-[12.5px] text-light-on-surface-variant mt-1.5 whitespace-nowrap">Wealth, with intention.</p>' +
             '</div>' +
             '<button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-white/[0.06]">' +
               '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>' +
@@ -66,24 +66,24 @@
           '</div>' +
 
           // Profile beneath the branding
-          '<div class="flex flex-col items-center text-center gap-gutter-md pt-gutter-sm">' +
-            '<span class="w-[104px] h-[104px] rounded-full p-[3px] bg-gradient-to-b from-gold-300 via-gold-600 to-gold-800 shadow-gold" aria-hidden="true">' +
-              '<span class="w-full h-full rounded-full bg-gradient-to-b from-ink-700 to-ink-900 flex items-center justify-center font-display text-[38px] font-semibold text-gold-200">' + PROFILE.initials + '</span>' +
+          '<div class="flex flex-col items-center text-center gap-3">' +
+            '<span class="w-[76px] h-[76px] rounded-full p-[2.5px] bg-gradient-to-b from-gold-300 via-gold-600 to-gold-800 shadow-gold" aria-hidden="true">' +
+              '<span class="w-full h-full rounded-full bg-gradient-to-b from-ink-700 to-ink-900 flex items-center justify-center font-display text-[28px] font-semibold text-gold-200">' + PROFILE.initials + '</span>' +
             '</span>' +
             '<div>' +
-              '<p class="font-body text-[15px] text-light-on-surface-variant">Welcome back,</p>' +
-              '<p class="font-body text-[20px] font-medium text-light-on-surface mt-0.5">' + PROFILE.name + '</p>' +
+              '<p class="font-body text-[13px] text-light-on-surface-variant">Welcome back,</p>' +
+              '<p class="font-body text-[17px] font-medium text-light-on-surface">' + PROFILE.name + '</p>' +
             '</div>' +
           '</div>' +
 
-          '<nav aria-label="Main menu"><ul class="flex flex-col gap-1.5">' +
+          '<nav aria-label="Main menu"><ul class="flex flex-col gap-1">' +
             NAV.map(function (item) { return navItem(item, active); }).join('') +
           '</ul></nav>' +
         '</div>' +
 
-        '<div class="pt-gutter-lg mt-gutter-lg border-t border-white/[0.06]">' +
-          '<button id="sample-data-btn" type="button" class="w-full flex items-center gap-gutter-md px-5 py-3 rounded-full font-label text-[15px] text-light-on-surface-variant hover:bg-white/[0.04] hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">' +
-            '<span class="material-symbols-outlined text-[22px]" aria-hidden="true">database</span>' +
+        '<div class="pt-4 mt-6 border-t border-white/[0.06]">' +
+          '<button id="sample-data-btn" type="button" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-full font-label text-[14px] whitespace-nowrap text-light-on-surface-variant hover:bg-white/[0.04] hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">' +
+            '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">database</span>' +
             '<span id="sample-data-label"></span>' +
           '</button>' +
         '</div>' +
