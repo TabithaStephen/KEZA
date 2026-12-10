@@ -41,30 +41,38 @@
     [1, 'Namma Metro Card Top-up', 'transport', 500],
   ];
 
-  // A typical full month, scaled to hit each past month's exact total.
+  // A typical past month. Three kinds of entries, so history looks real:
+  //   fixed    — subscriptions / fixed bills: same day, same amount every month
+  //   bill     — utilities: same day, amount varies a little (±8%)
+  //   variable — everyday spending: random day, amount and frequency
+  // Only `variable` entries are scaled so each month hits its exact total.
+  // [kind, day, title, category, amount, probability (variable only)]
   const PAST_TEMPLATE = [
-    [1, 'Toit Brewpub Dinner', 'dining', 2200],
-    [3, 'BigBasket Monthly Groceries', 'dining', 3200],
-    [6, 'Blue Tokai Coffee Roasters', 'dining', 450],
-    [9, 'Swiggy Dinner Order', 'dining', 680],
-    [13, 'Meghana Foods', 'dining', 820],
-    [19, 'Swiggy Instamart Groceries', 'dining', 1490],
-    [23, 'Third Wave Coffee', 'dining', 360],
-    [27, "Nature's Basket Fresh Market", 'dining', 1900],
-    [2, 'Airtel Fiber Broadband', 'housing', 1180],
-    [8, 'BESCOM Electricity Bill', 'housing', 1750],
-    [15, 'Society Maintenance', 'housing', 1500],
-    [24, 'ACT Fibernet & Water', 'housing', 1620],
-    [5, 'Namma Metro Card Top-up', 'transport', 500],
-    [11, 'Shell Petrol', 'transport', 1800],
-    [17, 'Uber — Koramangala', 'transport', 460],
-    [26, 'Rapido Bike Taxi', 'transport', 150],
-    [10, 'Amazon Order', 'shopping', 1650],
-    [21, 'Decathlon Running Gear', 'shopping', 1800],
-    [3, 'Cult.fit Monthly Renewal', 'health', 1750],
-    [18, 'Apollo Pharmacy', 'health', 540],
-    [14, 'Birthday Gift', 'other', 1200],
-    [29, 'Movie Night — PVR', 'other', 900],
+    ['fixed', 1, 'Society Maintenance', 'housing', 1500],
+    ['fixed', 1, 'Namma Metro Card Top-up', 'transport', 500],
+    ['fixed', 2, 'Airtel Fiber Broadband', 'housing', 1180],
+    ['fixed', 2, 'Jio Mobile Recharge', 'housing', 330],
+    ['fixed', 3, 'Cult.fit Monthly Renewal', 'health', 1750],
+    ['fixed', 12, 'Netflix Premium', 'other', 649],
+    ['bill', 1, 'BWSSB Water Bill', 'housing', 450],
+    ['bill', 8, 'BESCOM Electricity Bill', 'housing', 1750],
+    ['variable', 0, 'BigBasket Monthly Groceries', 'dining', 3200, 1],
+    ['variable', 0, 'Toit Brewpub Dinner', 'dining', 2200, 0.8],
+    ['variable', 0, "Nature's Basket Fresh Market", 'dining', 1900, 0.9],
+    ['variable', 0, 'Swiggy Instamart Groceries', 'dining', 1490, 0.9],
+    ['variable', 0, 'Meghana Foods', 'dining', 820, 0.8],
+    ['variable', 0, 'Swiggy Dinner Order', 'dining', 680, 0.9],
+    ['variable', 0, 'Zomato Weekend Order', 'dining', 540, 0.7],
+    ['variable', 0, 'Blue Tokai Coffee Roasters', 'dining', 450, 0.9],
+    ['variable', 0, 'Third Wave Coffee', 'dining', 360, 0.8],
+    ['variable', 0, 'Shell Petrol', 'transport', 1800, 0.9],
+    ['variable', 0, 'Uber — Koramangala', 'transport', 460, 0.9],
+    ['variable', 0, 'Rapido Bike Taxi', 'transport', 150, 0.8],
+    ['variable', 0, 'Amazon Order', 'shopping', 1650, 0.9],
+    ['variable', 0, 'Decathlon Running Gear', 'shopping', 1800, 0.4],
+    ['variable', 0, 'Apollo Pharmacy', 'health', 540, 0.6],
+    ['variable', 0, 'Movie Night — PVR', 'other', 900, 0.6],
+    ['variable', 0, 'Birthday Gift', 'other', 1200, 0.3],
   ];
 
   // Oldest → newest: 5 months ago … last month.
@@ -95,19 +103,32 @@
   /** Builds a past month whose entries add up to exactly `target`. */
   function buildPastMonth(year, monthIndex, target, seed) {
     const random = seededRandom(seed);
-    const weighted = PAST_TEMPLATE.map(function (row) {
-      return row[3] * (0.85 + random() * 0.3);
+    const rows = [];
+    PAST_TEMPLATE.forEach(function (t) {
+      const kind = t[0];
+      if (kind === 'fixed') {
+        rows.push({ day: t[1], title: t[2], category: t[3], amount: t[4], fixed: true });
+      } else if (kind === 'bill') {
+        rows.push({ day: t[1], title: t[2], category: t[3], amount: Math.round(t[4] * (0.92 + random() * 0.16) / 10) * 10, fixed: true });
+      } else if (random() < t[5]) {
+        rows.push({ day: 1 + Math.floor(random() * 28), title: t[2], category: t[3], weight: t[4] * (0.55 + random() * 0.9), fixed: false });
+      }
     });
-    const sum = weighted.reduce(function (a, b) { return a + b; }, 0);
-    const amounts = weighted.map(function (w) { return Math.round((w / sum) * target / 10) * 10; });
 
-    // Put any rounding difference on the largest entry so the total is exact.
-    const diff = target - amounts.reduce(function (a, b) { return a + b; }, 0);
-    const largest = amounts.indexOf(Math.max.apply(null, amounts));
-    amounts[largest] += diff;
+    // Scale the everyday entries to fill what the fixed costs leave.
+    const fixedTotal = rows.reduce(function (sum, r) { return sum + (r.fixed ? r.amount : 0); }, 0);
+    const variable = rows.filter(function (r) { return !r.fixed; });
+    const weightSum = variable.reduce(function (sum, r) { return sum + r.weight; }, 0);
+    const room = target - fixedTotal;
+    variable.forEach(function (r) { r.amount = Math.max(50, Math.round((r.weight / weightSum) * room / 10) * 10); });
 
-    return PAST_TEMPLATE.map(function (row, i) {
-      return makeExpense(year, monthIndex, row[0], row[1], row[2], amounts[i]);
+    // Put any rounding difference on the largest everyday entry so the total is exact.
+    const diff = target - rows.reduce(function (sum, r) { return sum + r.amount; }, 0);
+    const largest = variable.reduce(function (a, b) { return b.amount > a.amount ? b : a; });
+    largest.amount += diff;
+
+    return rows.map(function (r) {
+      return makeExpense(year, monthIndex, r.day, r.title, r.category, r.amount);
     });
   }
 

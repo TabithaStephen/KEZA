@@ -12,6 +12,7 @@
     transactions: { href: 'transactions.html', label: 'Transactions' },
     analytics: { href: 'analytics.html', label: 'Analytics' },
     categories: { href: 'categories.html', label: 'Categories' },
+    intelligence: { href: 'intelligence.html', label: 'Intelligence' },
     settings: { href: 'settings.html', label: 'Settings' },
   };
 

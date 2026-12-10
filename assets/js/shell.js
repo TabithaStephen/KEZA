@@ -17,6 +17,8 @@
     { id: 'overview', label: 'Overview', icon: 'home', href: 'index.html' },
     { id: 'transactions', label: 'Transactions', icon: 'tune', href: 'transactions.html' },
     { id: 'analytics', label: 'Analytics', icon: 'bar_chart', href: 'analytics.html' },
+    { id: 'intelligence', label: 'Intelligence', icon: 'auto_awesome', href: 'intelligence.html' },
+    { id: 'goals', label: 'Savings Goals', icon: 'savings', href: 'goals.html' },
     { id: 'categories', label: 'Categories', icon: 'grid_view', href: 'categories.html' },
     { id: 'settings', label: 'Settings', icon: 'settings', href: 'settings.html' },
   ];

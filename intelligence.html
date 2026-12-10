@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEZA — Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/css/keza.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar (rendered by shell.js) -->
+    <div id="app-sidebar-slot" data-active="intelligence"></div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 px-4 py-5 md:px-6 md:py-6 lg:px-7">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-5">
+
+        <!-- Page Header -->
+        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="flex items-start gap-3 min-w-0">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden mt-1 inline-flex items-center justify-center w-10 h-10 rounded-full btn-ghost shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div class="min-w-0">
+              <p class="eyebrow">KEZA Intelligence</p>
+              <h1 class="font-display text-[32px] leading-[36px] md:text-[44px] md:leading-[48px] font-semibold text-light-on-surface mt-1.5">Intelligence</h1>
+              <p class="font-body text-[14px] md:text-[15px] text-light-on-surface-variant mt-1">What to understand and anticipate — calculated privately on this device.</p>
+            </div>
+          </div>
+          <a href="add-expense.html?from=intelligence" class="btn-gold self-start shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-label text-[14px] font-semibold whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-200">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span>Add Expense</span>
+          </a>
+        </header>
+
+        <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-5 items-start">
+
+          <!-- 1. Spending insights -->
+          <section aria-labelledby="insights-heading" class="k-card p-5 flex flex-col gap-4 min-w-0">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[22px] text-gold-300 shrink-0" aria-hidden="true">lightbulb</span>
+                <div class="min-w-0">
+                  <h2 id="insights-heading" class="font-body text-title-lg text-light-on-surface whitespace-nowrap">Spending insights</h2>
+                  <p class="font-body text-[12.5px] text-light-on-surface-variant">Patterns in your real transactions, compared like for like.</p>
+                </div>
+              </div>
+              <span id="insights-count" class="hidden shrink-0 px-2.5 py-0.5 rounded-full bg-gold-400/10 border border-gold-400/20 font-body text-[12.5px] text-gold-300 tabular-nums"></span>
+            </header>
+            <ul id="insights-list" class="flex flex-col gap-3"></ul>
+            <p id="insights-message" class="hidden px-4 py-6 rounded-xl bg-white/[0.02] border border-white/[0.06] font-body text-[13.5px] text-light-on-surface-variant text-center"></p>
+            <button id="insights-more" type="button" class="hidden self-start btn-ghost inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-label text-[13px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span id="insights-more-label"></span>
+              <span id="insights-more-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+            </button>
+          </section>
+
+          <!-- 2. Month-end forecast -->
+          <section aria-labelledby="forecast-heading" class="k-card k-card-glow p-5 flex flex-col gap-4 min-w-0">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[22px] text-gold-300 shrink-0" aria-hidden="true">query_stats</span>
+                <h2 id="forecast-heading" class="font-body text-title-lg text-light-on-surface whitespace-nowrap">Month-end forecast</h2>
+              </div>
+              <span id="forecast-confidence" class="shrink-0 px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] font-body text-[12px] text-[#CFC9BE] whitespace-nowrap"></span>
+            </header>
+
+            <div id="forecast-body" class="flex flex-col gap-4">
+              <div>
+                <p class="flex items-center gap-2 font-body text-[12.5px] text-light-on-surface-variant">
+                  <span>Estimated spend by <span id="forecast-end"></span></span>
+                  <span class="px-1.5 rounded-full border border-gold-400/30 text-gold-300 text-[10.5px] uppercase tracking-[0.12em]">Estimate</span>
+                </p>
+                <p id="forecast-estimate" class="font-body text-stat-lg text-gold-200 tabular-nums whitespace-nowrap">₹0</p>
+                <p id="forecast-sentence" class="font-body text-[13.5px] text-[#CFC9BE] mt-1"></p>
+              </div>
+
+              <!-- Actual vs projected vs budget bar -->
+              <div>
+                <div class="relative h-3 rounded-full bg-white/[0.06]" role="img" id="forecast-bar" aria-label="">
+                  <div id="bar-actual" class="absolute inset-y-0 left-0 rounded-l-full bg-gradient-to-r from-gold-500 to-gold-300"></div>
+                  <div id="bar-projected" class="absolute inset-y-0 rounded-r-full bg-gold-300/25 border border-dashed border-gold-300/60"></div>
+                  <div id="bar-budget" class="absolute -top-1.5 -bottom-1.5 w-0.5 bg-light-on-surface rounded-full"></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2.5 font-body text-[12px] text-light-on-surface-variant">
+                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-gold-300" aria-hidden="true"></span>Actual</span>
+                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-gold-300/25 border border-dashed border-gold-300/60" aria-hidden="true"></span>Projected</span>
+                  <span class="flex items-center gap-1.5"><span class="w-0.5 h-3 bg-light-on-surface rounded-full" aria-hidden="true"></span>Budget</span>
+                </div>
+              </div>
+
+              <dl class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 pt-3 border-t border-white/[0.06]">
+                <dt class="font-body text-[13.5px] text-[#CFC9BE]">Spent so far <span class="text-light-outline">(actual)</span></dt>
+                <dd id="f-spent" class="font-body text-[14px] font-medium text-light-on-surface tabular-nums text-right whitespace-nowrap"></dd>
+                <dt class="font-body text-[13.5px] text-[#CFC9BE]">Average per day</dt>
+                <dd id="f-daily" class="font-body text-[14px] font-medium text-light-on-surface tabular-nums text-right whitespace-nowrap"></dd>
+                <dt class="font-body text-[13.5px] text-[#CFC9BE]">Days left this month</dt>
+                <dd id="f-days" class="font-body text-[14px] font-medium text-light-on-surface tabular-nums text-right whitespace-nowrap"></dd>
+                <dt class="font-body text-[13.5px] text-[#CFC9BE]">Monthly budget</dt>
+                <dd id="f-budget" class="font-body text-[14px] font-medium text-light-on-surface tabular-nums text-right whitespace-nowrap"></dd>
+                <dt id="f-vs-label" class="font-body text-[13.5px] text-[#CFC9BE]">Estimate vs budget</dt>
+                <dd id="f-vs" class="font-body text-[14px] font-semibold tabular-nums text-right whitespace-nowrap"></dd>
+              </dl>
+
+              <p id="forecast-hint" class="hidden flex items-start gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-gold-800/70 to-gold-800/20 border border-gold-400/10 font-body text-[12.5px] text-gold-200"></p>
+
+              <details class="group rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                <summary class="cursor-pointer list-none flex items-center justify-between gap-2 px-3.5 py-2.5 font-body text-[13px] text-[#CFC9BE] hover:text-light-on-surface">
+                  <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-gold-300" aria-hidden="true">calculate</span>How this is calculated</span>
+                  <span class="material-symbols-outlined text-[18px] transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="px-3.5 pb-3 flex flex-col gap-2 font-body text-[12.5px] text-light-on-surface-variant">
+                  <ol id="forecast-steps" class="list-decimal pl-4 flex flex-col gap-1.5 tabular-nums"></ol>
+                  <p id="forecast-history" class="tabular-nums"></p>
+                  <p>This is an estimate from your spending so far, not a guarantee. It updates whenever you add, edit or delete an expense.</p>
+                </div>
+              </details>
+            </div>
+
+            <p id="forecast-empty" class="hidden px-4 py-6 rounded-xl bg-white/[0.02] border border-white/[0.06] font-body text-[13.5px] text-light-on-surface-variant text-center">Add expenses this month and KEZA will estimate where the month is heading.</p>
+          </section>
+        </div>
+
+        <!-- 3. Recurring expense detection -->
+        <section aria-labelledby="recurring-heading" class="k-card p-5 flex flex-col gap-4 min-w-0">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[22px] text-gold-300 shrink-0" aria-hidden="true">event_repeat</span>
+              <div class="min-w-0">
+                <h2 id="recurring-heading" class="font-body text-title-lg text-light-on-surface whitespace-nowrap">Recurring expenses</h2>
+                <p class="font-body text-[12.5px] text-light-on-surface-variant">Repeated merchants with regular timing and steady amounts.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 p-1 rounded-full bg-ink-900 border border-white/[0.07] self-start sm:self-auto" role="tablist" aria-label="Recurring view">
+              <button id="tab-suggested" type="button" role="tab" data-tab="suggested" class="rec-tab px-3.5 py-1.5 rounded-full font-label text-[13px] whitespace-nowrap">Suggestions</button>
+              <button id="tab-confirmed" type="button" role="tab" data-tab="confirmed" class="rec-tab px-3.5 py-1.5 rounded-full font-label text-[13px] whitespace-nowrap">Confirmed</button>
+            </div>
+          </header>
+
+          <p id="recurring-summary" class="font-body text-[13px] text-[#CFC9BE] tabular-nums"></p>
+          <ul id="recurring-list" class="flex flex-col divide-y divide-white/[0.06] border-y border-white/[0.06]"></ul>
+          <p id="recurring-empty" class="hidden px-4 py-6 rounded-xl bg-white/[0.02] border border-white/[0.06] font-body text-[13.5px] text-light-on-surface-variant text-center"></p>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <p class="flex items-start gap-1.5 font-body text-[12px] text-light-outline">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">info</span>
+              <span>Detected from your history — not proof of a subscription. KEZA never creates transactions or makes payments.</span>
+            </p>
+            <button id="dismissed-toggle" type="button" class="hidden shrink-0 self-start font-label text-[12.5px] text-gold-300 hover:text-gold-200 hover:underline rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"></button>
+          </div>
+          <ul id="dismissed-list" class="hidden flex-col gap-1.5"></ul>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/categories.js"></script>
+  <script src="assets/js/sample-data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/stats.js"></script>
+  <script src="assets/js/plans.js"></script>
+  <script src="assets/js/intelligence.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/pages/intelligence.js"></script>
+</body>
+</html>

@@ -46,6 +46,8 @@
     const own = KEZA.store.getAll().length - sample;
     $('data-own').textContent = own + (own === 1 ? ' entry' : ' entries');
     $('data-sample').textContent = sample + (sample === 1 ? ' entry' : ' entries');
+    const goals = KEZA.goals.getAll().length;
+    $('data-goals').textContent = goals + (goals === 1 ? ' goal' : ' goals');
     $('clear-sample-btn').classList.toggle('hidden', sample === 0);
     $('clear-sample-btn').classList.toggle('inline-flex', sample > 0);
     $('load-sample-btn').classList.toggle('hidden', sample > 0);

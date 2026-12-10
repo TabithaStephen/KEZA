@@ -93,20 +93,27 @@
     $('legend-remaining-dot').classList.toggle('bg-earth-terracotta', remaining < 0);
     $('legend-projected').textContent = fmt.inr(Math.floor(allowance)) + '/day';
 
-    // Simple, honest guidance based on the budget that is left.
+    // Guidance uses the same month-end forecast as the Intelligence page.
+    const f = KEZA.intel.forecast(KEZA.store.getAll(), { today: today, budget: budget, confirmed: KEZA.recurring.getState().confirmed });
     let icon = 'lightbulb';
     let tip = "You're on track this month!";
+    let link = false;
     if (summary.total === 0) {
       tip = 'No spending recorded yet this month.';
     } else if (remaining < 0) {
       icon = 'warning';
       tip = "You're " + fmt.inr(-remaining) + ' over budget this month.';
+    } else if (f.outlook === 'over') {
+      icon = 'query_stats';
+      tip = 'At this pace you may spend ' + fmt.inr(f.estimate) + ' by month-end.';
+      link = true;
     } else if (used >= 90) {
       icon = 'priority_high';
       tip = 'Almost at your limit: ' + fmt.inr(remaining) + ' left for ' + daysLeft + (daysLeft === 1 ? ' day.' : ' days.');
     }
     $('progress-tip-icon').textContent = icon;
-    $('progress-tip-text').textContent = tip;
+    $('progress-tip-text').innerHTML = fmt.escapeHtml(tip) +
+      (link ? ' <a href="intelligence.html" class="underline decoration-gold-400/50 underline-offset-2 hover:text-gold-100 whitespace-nowrap">See forecast</a>' : '');
   }
 
   function renderCategories(expenses, currentKey) {
@@ -129,20 +136,24 @@
     }).join('') : '<li class="font-body text-[13px] text-light-on-surface-variant text-center">No spending recorded for ' + fmt.monthLabel(key, 'name') + '.</li>';
   }
 
-  function renderInsight(summary, sixMonths) {
+  /** Banner: the single most important Intelligence insight (full list on Intelligence). */
+  function renderInsight(expenses, summary, sixMonths, today) {
     $('insight-spark').innerHTML = KEZA.charts.sparkline(sixMonths.map(function (s) { return s.total; }), 96, 40);
-    if (summary.change === null) {
-      $('insight-icon').textContent = 'insights';
-      $('insight-title').textContent = 'Building your spending history';
-      $('insight-text').textContent = 'Trends appear once you have two months of expenses.';
+    const recurringKeys = {};
+    KEZA.recurring.getState().confirmed.forEach(function (c) { recurringKeys[c.key] = true; });
+    const result = KEZA.intel.insights(expenses, { today: today, recurringKeys: recurringKeys });
+    const top = result.insights[0];
+    if (top) {
+      $('insight-icon').textContent = top.tone === 'down' ? 'trending_down' : top.tone === 'up' ? 'trending_up' : 'insights';
+      $('insight-title').textContent = top.title;
+      $('insight-text').textContent = result.insights.length > 1
+        ? 'Top insight · ' + (result.insights.length - 1) + ' more in Intelligence'
+        : 'From KEZA Intelligence';
       return;
     }
-    const down = summary.change <= 0;
-    $('insight-icon').textContent = down ? 'trending_down' : 'trending_up';
-    $('insight-title').textContent = 'Spending is ' + (down ? 'down' : 'up') + ' by ' + fmt.pct(summary.change);
-    $('insight-text').textContent = down
-      ? "Great job! You're spending less than last month."
-      : "You've spent " + fmt.inr(summary.total - summary.prevTotal) + ' more than last month.';
+    $('insight-icon').textContent = 'auto_awesome';
+    $('insight-title').textContent = result.status === 'steady' ? 'Your spending is in line with usual' : 'KEZA Intelligence';
+    $('insight-text').textContent = result.message || 'Insights, forecast and recurring expenses.';
   }
 
   function renderRecent(expenses) {
@@ -229,7 +240,7 @@
     renderOverviewChart(expenses, summary);
     renderProgress(summary, budget, today);
     renderCategories(expenses, key);
-    renderInsight(summary, sixMonths);
+    renderInsight(expenses, summary, sixMonths, today);
     renderRecent(expenses);
   }
 

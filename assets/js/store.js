@@ -229,8 +229,8 @@
     if (event.key === EXPENSES_KEY || event.key === null) {
       load();
       notify();
-    } else if (event.key === SETTINGS_KEY) {
-      notify();
+    } else if (event.key === SETTINGS_KEY || (event.key && event.key.indexOf('keza.') === 0)) {
+      notify(); // settings, goals or recurring preferences changed in another tab
     }
   });
 
@@ -239,5 +239,6 @@
   KEZA.store = {
     getAll, get, add, update, remove, restore, validate,
     hasSampleData, sampleCount, clearSampleData, loadSampleData, getSettings, updateSettings, subscribe,
+    emitChange: notify, // lets goals / recurring storage trigger the same re-render
   };
 })();
